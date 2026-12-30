@@ -1002,23 +1002,6 @@ addEventListener('orientationchange',function(){ setTimeout(placeChar,260); },{p
 setTimeout(placeChar,500); setTimeout(placeChar,1500);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ placeChar(); });
 /* anchor the peeking head to the first record: 58px band, its bottom 16px behind the disc rim */
-function placeChar(){
-if(!charEl) return;
-var sec=document.getElementById('songSec'), deck=document.querySelector('.track .deck');
-if(!sec||!deck) return;
-var s=sec.getBoundingClientRect(), d=deck.getBoundingClientRect();
-if(!d.width) return;
-var w=66;
-var x=d.left-s.left+d.width/2-w/2-4;
-var y=d.top-s.top-42;
-charEl.style.setProperty('--cx',Math.round(x)+'px');
-charEl.style.setProperty('--cy',Math.round(y)+'px');
-}
-placeChar();
-addEventListener('resize',function(){ placeChar(); },{passive:true});
-addEventListener('orientationchange',function(){ setTimeout(placeChar,260); },{passive:true});
-setTimeout(placeChar,400); setTimeout(placeChar,1400);
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ placeChar(); });
 var actx=null;
 function knockSound(){
 try{
