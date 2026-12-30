@@ -863,9 +863,11 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
             charEnd.classList.add('in');
             charEnd.classList.add('knock');
             setTimeout(function(){charEnd.classList.remove('knock');},1300);
+            setTimeout(function(){ if(charSign) charSign.classList.add('on'); },1000);
           }else{
             if(charEl) charEl.style.opacity='';
             charEnd.classList.remove('in');
+            if(charSign) charSign.classList.remove('on');
           }
         }
         window.addEventListener('scroll',function(){ window.requestAnimationFrame(syncChars); },{passive:true});
