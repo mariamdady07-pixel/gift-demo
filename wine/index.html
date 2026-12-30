@@ -374,7 +374,14 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
   transform:translate(-165%,26px);opacity:0;;
   transition:transform 1.05s cubic-bezier(.2,.85,.24,1),opacity .7s ease}
 .char img{display:block;width:100%;height:auto}
-.song .char-in{transform:translate(-50%,0);opacity:1}
+.song .char-in{transform:translate(-50%,0);opacity:1;animation:walkIn 1.15s cubic-bezier(.22,.9,.24,1) both}
+@keyframes walkIn{
+  0%{transform:translate(-168%,24px) rotate(-3deg);opacity:0}
+  35%{transform:translate(-108%,10px) rotate(2deg);opacity:1}
+  55%{transform:translate(-74%,-4px) rotate(-2deg)}
+  75%{transform:translate(-58%,3px) rotate(1deg)}
+  100%{transform:translate(-50%,0) rotate(0)}
+}
 .song .char-knock{animation:knock .5s ease 2}
 @keyframes knock{0%,100%{transform:translate(-50%,0) rotate(0)}35%{transform:translate(-46%,0) rotate(-4deg)}70%{transform:translate(-54%,0) rotate(3deg)}}
 .song .char-point{transform:translate(-50%,-4px) rotate(-7deg)}
@@ -691,14 +698,14 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
     });
     select(0,false);
 
-    /* character choreography: enter from the side, knock, point, then hide behind the playing record */
+    /* character choreography: walk in from the side, knock, point, then hide behind the playing record */
     var charEl=document.getElementById('char'), bub=document.getElementById('charBub');
     var actx=null;
     function knockSound(){
       try{
         actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-        window.__knocks=(window.__knocks||0)+1;
         if(actx.state==='suspended') actx.resume();
+        window.__knocks=(window.__knocks||0)+1;
         var t0=actx.currentTime+0.02;
         for(var i=0;i<2;i++){
           var t=t0+i*0.19;
@@ -719,32 +726,43 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       var decks=document.querySelectorAll('#carousel .deck');
       var i=Math.min(typeof cur==='number'?cur:0,decks.length-1);
       var d=decks[i]; if(!d) return;
-      var cr=charEl.getBoundingClientRect(), dr=d.getBoundingClientRect();
+      var song=document.querySelector('.song');
+      var sr=song.getBoundingClientRect(), dr=d.getBoundingClientRect();
+      var baseTop=sr.top+charEl.offsetTop, baseLeft=sr.left+charEl.offsetLeft;
       var headH=charEl.offsetHeight*0.40;
-      charEl.style.setProperty('--peek',Math.round(dr.top-(cr.top+headH))+'px');
-      charEl.style.setProperty('--peekX',Math.round((dr.left+dr.width/2)-(cr.left+cr.width/2))+'px');
+      charEl.style.setProperty('--peek',Math.round(dr.top-(baseTop+headH))+'px');
+      charEl.style.setProperty('--peekX',Math.round((dr.left+dr.width/2)-(baseLeft+charEl.offsetWidth/2))+'px');
+    }
+    function enterSeq(){
+      if(!charEl) return;
+      charEl.classList.remove('char-in','char-knock','char-point','char-peek');
+      void charEl.offsetWidth;
+      charEl.classList.add('char-in');
+      setTimeout(function(){charEl.classList.add('char-knock');knockSound();},1180);
+      setTimeout(function(){charEl.classList.remove('char-knock');charEl.classList.add('char-point');if(bub)bub.classList.add('on');},2050);
+      setTimeout(function(){if(bub)bub.classList.remove('on');},3600);
+    }
+    function peekSoon(delay){
+      setTimeout(function(){
+        if(!charEl||!isPlaying) return;
+        placeChar();
+        charEl.classList.remove('char-point');
+        charEl.classList.add('char-peek');
+        if(bub)bub.classList.remove('on');
+      },delay);
     }
     if(charEl){
-      var seq=new IntersectionObserver(function(es){es.forEach(function(e){
+      new IntersectionObserver(function(es){es.forEach(function(e){
         if(!e.isIntersecting||charEl.dataset.done)return;
         charEl.dataset.done='1';
-        charEl.classList.add('char-in');
-        setTimeout(function(){charEl.classList.add('char-knock');knockSound();},1050);
-        setTimeout(function(){charEl.classList.remove('char-knock');charEl.classList.add('char-point');if(bub)bub.classList.add('on')},2150);
-        setTimeout(function(){if(bub)bub.classList.remove('on')},5200);
-      })},{threshold:.35});
-      seq.observe(charEl);
+        enterSeq();
+      })},{threshold:.35}).observe(charEl);
 
-      /* every record tap: the character knocks again and moves behind THAT record */
-      document.querySelectorAll('#carousel .track').forEach(function(tr,idx){
-        tr.addEventListener('click',function(){
-          charEl.classList.remove('char-peek');
-          charEl.classList.add('char-in');
-          charEl.classList.remove('char-point'); charEl.classList.add('char-knock'); knockSound();
-          setTimeout(function(){charEl.classList.remove('char-knock');},1200);
-          setTimeout(function(){ if(isPlaying){ placeChar(); charEl.classList.add('char-peek'); } },1250);
-        });
+      /* every record tap: walk in again, knock, then peek above THAT record */
+      document.querySelectorAll('#carousel .track').forEach(function(tr){
+        tr.addEventListener('click',function(){ enterSeq(); peekSoon(2300); });
       });
+      document.getElementById('play').addEventListener('click',function(){ peekSoon(60); });
 
       var charEnd=document.getElementById('charEnd'), charSign=document.getElementById('charSign');
       if(charEnd){
@@ -759,11 +777,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
         charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.toggle('on'); knockSound(); });
       }
 
-      au.addEventListener('play',function(){
-        placeChar();
-        charEl.classList.remove('char-point'); charEl.classList.add('char-peek');
-        if(bub)bub.classList.remove('on');
-      });
+      au.addEventListener('play',function(){ peekSoon(40); });
       au.addEventListener('pause',function(){ charEl.classList.remove('char-peek'); });
     }
   }
