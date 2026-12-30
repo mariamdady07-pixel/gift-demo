@@ -260,27 +260,27 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .collage .pin-card img{aspect-ratio:1/1.06}
 .collage .pin-card figcaption{font-size:12px;bottom:9px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ===== photo stack (polaroids) ===== */
-.pol-stack{position:relative;height:1180px;margin:6px auto 0;max-width:400px}
-.pol-stack .pin-card{position:absolute;padding:9px 9px 32px;margin:0;background:var(--card);
-  box-shadow:0 1px 3px rgba(6,1,3,.8),0 4px 9px rgba(6,1,3,.5),0 14px 30px rgba(6,1,3,.34);
-  transform:rotate(var(--r,0deg));transition:transform .6s cubic-bezier(.2,.85,.24,1),box-shadow .6s ease}
-.pol-stack .pin-card img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover}
-.pol-stack .pin-card figcaption{position:absolute;left:0;right:0;bottom:9px;font-size:10px;letter-spacing:.02em;
+/* ===== photos spilling out, swipeable ===== */
+.spill{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding:12px 26px 22px;margin:6px -34px 0;scrollbar-width:none}
+.spill::-webkit-scrollbar{display:none}
+.spill .pin-card{position:relative;flex:0 0 71%;scroll-snap-align:center;width:auto;margin:0;
+  padding:9px 9px 34px;background:var(--card);
+  box-shadow:0 1px 3px rgba(6,1,3,.8),0 4px 9px rgba(6,1,3,.5),0 16px 30px rgba(6,1,3,.34);
+  opacity:0;transform:translateY(-26px) scale(.84) rotate(0deg);
+  transition:opacity .7s ease,transform .85s cubic-bezier(.2,.85,.24,1),box-shadow .5s ease}
+.spill .pin-card:nth-child(1){transition-delay:.05s}
+.spill .pin-card:nth-child(2){transition-delay:.13s}
+.spill .pin-card:nth-child(3){transition-delay:.21s}
+.spill .pin-card:nth-child(4){transition-delay:.29s}
+.spill .pin-card:nth-child(5){transition-delay:.37s}
+.photos-sec.in .spill .pin-card{opacity:1;transform:rotate(var(--r,0deg))}
+.spill .pin-card.lift{transform:rotate(calc(var(--r,0deg) * 1.4)) translateY(-14px) scale(1.05);z-index:20;
+  box-shadow:0 3px 8px rgba(6,1,3,.7),0 20px 34px rgba(6,1,3,.55)}
+.spill .pin-card img{display:block;width:100%;aspect-ratio:1/1.06;object-fit:cover}
+.spill .pin-card figcaption{position:absolute;left:0;right:0;bottom:9px;font-size:11px;letter-spacing:.02em;
   font-style:italic;color:#5b4238;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-.pol-stack .pin-card.lift{transform:rotate(calc(var(--r,0deg) * 1.5)) translateY(-18px) scale(1.09);z-index:40;
-  box-shadow:0 28px 44px rgba(10,2,6,.62)}
-
-/* ===== photo view (tap a photo to see it) ===== */
-.photo-view{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;
-  background:rgba(18,5,9,.9);opacity:0;pointer-events:none;transition:opacity .3s ease}
-.photo-view.open{opacity:1;pointer-events:auto}
-.pv-card{margin:0;padding:10px 10px 40px;background:#f3e6cd;border-radius:2px;max-width:92vw;
-  box-shadow:0 26px 60px rgba(0,0,0,.6);transform:scale(.94);transition:transform .34s cubic-bezier(.2,.85,.24,1)}
-.photo-view.open .pv-card{transform:scale(1)}
-.pv-card img{display:block;max-width:86vw;max-height:74vh;width:auto;height:auto;object-fit:contain;background:#0d0508}
-.pv-card figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-style:italic;font-size:13px;color:#5b4238}
-.pv-card{position:relative}
+.spill-hint{margin:2px 0 0;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--hint)}
 
 /* ===== desk section ===== */
 .desk-sec{position:relative;padding:44px 0 0}
@@ -458,13 +458,14 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
     <section class="sec photos-sec reveal" id="photos">
       <h2>us, lately</h2>
       <p class="cap">a few of my favourite days</p>
-      <div class="pol-stack">
-        <figure class="pin-card" style="left:2%;top:1%;width:57%;--r:-7deg;z-index:5"><img src="../assets/img/hands.webp" alt="" decoding="async"><figcaption>your hands, always cold</figcaption></figure>
-        <figure class="pin-card" style="left:44%;top:17%;width:54%;--r:6deg;z-index:6"><img src="../assets/img/sunset.webp" alt="" loading="lazy" decoding="async"><figcaption>that sunset</figcaption></figure>
-        <figure class="pin-card" style="left:1%;top:35%;width:57%;--r:-4deg;z-index:4"><img src="../assets/img/coffee.webp" alt="" loading="lazy" decoding="async"><figcaption>coffee, again</figcaption></figure>
-        <figure class="pin-card" style="left:45%;top:52%;width:54%;--r:7deg;z-index:7"><img src="../assets/img/street.webp" alt="" loading="lazy" decoding="async"><figcaption>the walk home</figcaption></figure>
-        <figure class="pin-card" style="left:4%;top:70%;width:57%;--r:-6deg;z-index:5"><img src="../assets/img/roses.webp" alt="" loading="lazy" decoding="async"><figcaption>the roses you liked</figcaption></figure>
+      <div class="spill" id="spill">
+        <figure class="pin-card" style="--r:-4deg"><img src="../assets/img/hands.webp" alt="" decoding="async"><figcaption>your hands, always cold</figcaption></figure>
+        <figure class="pin-card" style="--r:3deg"><img src="../assets/img/sunset.webp" alt="" loading="lazy" decoding="async"><figcaption>that sunset</figcaption></figure>
+        <figure class="pin-card" style="--r:-2.5deg"><img src="../assets/img/coffee.webp" alt="" loading="lazy" decoding="async"><figcaption>coffee, again</figcaption></figure>
+        <figure class="pin-card" style="--r:4deg"><img src="../assets/img/street.webp" alt="" loading="lazy" decoding="async"><figcaption>the walk home</figcaption></figure>
+        <figure class="pin-card" style="--r:-3deg"><img src="../assets/img/roses.webp" alt="" loading="lazy" decoding="async"><figcaption>the roses you liked</figcaption></figure>
       </div>
+      <p class="spill-hint">swipe the photos</p>
     </section>
 
     <section class="sec desk-sec reveal" id="gallery">
@@ -579,7 +580,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
   var pv=document.getElementById('photoView'), pvImg=document.getElementById('photoViewImg'), pvCap=document.getElementById('photoViewCap');
   function closePv(){ if(pv) pv.classList.remove('open'); }
   if(pv){ pv.addEventListener('click',closePv); }
-  document.querySelectorAll('.desk-stage .pin-card, .pol-stack .pin-card').forEach(function(c){
+  document.querySelectorAll('.desk-stage .pin-card, .spill .pin-card').forEach(function(c){
     c.addEventListener('click',function(e){ e.stopPropagation();
       var on=c.classList.contains('lift');
       document.querySelectorAll('.desk-stage .pin-card.lift').forEach(function(o){o.classList.remove('lift')});
