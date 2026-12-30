@@ -602,11 +602,11 @@ color:#D28B96;text-shadow:0 0 10px rgba(210,139,150,.35);animation:hfUp linear f
 0%{transform:translate3d(0,0,0) scale(.55) rotate(0deg);opacity:0}
 8%{opacity:.85}
 55%{opacity:.7}
-100%{transform:translate3d(var(--dx),calc(-1 * (100vh + 60px)),0) scale(1.05) rotate(var(--rot));opacity:0}}
+100%{transform:translate3d(var(--dx),calc(-1 * var(--rise,200px)),0) scale(1.05) rotate(var(--rot));opacity:0}}
 /* v24: hearts behind the words, a stronger main button, room for the bubble */
 .heartfield{z-index:1 !important;
--webkit-mask-image:linear-gradient(to top,#000 0 48%,rgba(0,0,0,0) 58%);
-mask-image:linear-gradient(to top,#000 0 48%,rgba(0,0,0,0) 58%)}
+-webkit-mask-image:linear-gradient(to top,#000 0 62%,rgba(0,0,0,0) 74%);
+mask-image:linear-gradient(to top,#000 0 62%,rgba(0,0,0,0) 74%)}
 #finale{padding-top:78px !important}
 #finale .char-end,#finale .big,#finale .sm,#finale .love,#finale footer{position:relative !important;z-index:3 !important}
 #finale .love-too{background:linear-gradient(180deg,#A64C61 0%,#7C3046 100%) !important;color:#F7E7E9 !important;
@@ -1173,6 +1173,7 @@ sp.style.fontSize=size.toFixed(1)+'px';
 sp.style.left=(3+Math.random()*92).toFixed(1)+'%';
 sp.style.setProperty('--dx',((Math.random()-0.5)*70).toFixed(0)+'px');
 sp.style.setProperty('--rot',((Math.random()-0.5)*40).toFixed(0)+'deg');
+sp.style.setProperty('--rise',(150+Math.random()*90).toFixed(0)+'px');
 sp.style.animationDuration=(4.6+Math.random()*3.4).toFixed(2)+'s';
 sp.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';
 sp.style.color=(i%3===0)?'#F1DDE0':(i%3===1?'#D28B96':'#A64C61');
