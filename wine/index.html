@@ -1000,6 +1000,7 @@ au.addEventListener('play',function(){ setTimeout(function(){ syncBar(); pbarSyn
 au.addEventListener('pause',syncBar);
 au.addEventListener('ended',syncBar);
 function step(d){
+if(isPlaying) window.__skipTop=true;
 var n=(cur+d+tracks.length)%tracks.length;
 if(tracks[n]) carousel.scrollTo({left:tracks[n].offsetLeft-(carousel.clientWidth-tracks[n].offsetWidth)/2,behavior:'smooth'});
 select(n,true);
@@ -1159,7 +1160,7 @@ new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]
 syncChars();
 charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); knockSound(); playVoice(voiceLove); });
 }
-au.addEventListener('play',function(){ sideOut(); topIn(); var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); });
+au.addEventListener('play',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); if(window.__skipTop){ window.__skipTop=false; sideIn(); return; } sideOut(); topIn(); });
 au.addEventListener('pause',function(){});
 /* pause: he goes back to peeking from behind the record instead of vanishing */
 au.addEventListener('pause',function(){ var tok=playToken; setTimeout(function(){ if(!isPlaying && tok===playToken) sideIn(); },520); });
