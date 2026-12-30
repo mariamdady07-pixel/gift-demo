@@ -56,9 +56,21 @@ main{position:relative;z-index:3}
   padding:clamp(34px,9vh,70px) 30px 34px;text-align:center;
   background-image:var(--env-photo-closed);background-size:cover;background-position:50% 42%;background-repeat:no-repeat;
   transition:background-image .2s linear}
-.hero::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:38%;pointer-events:none;
+.hero-cover{position:absolute;inset:0;background-size:cover;background-position:50% 42%;background-repeat:no-repeat;
+  z-index:0;pointer-events:none;opacity:1;transition:opacity .52s ease,transform .52s ease;will-change:opacity}
+.hero.opened .hero-cover{opacity:0;transform:scale(1.012)}
+.seal-h{position:absolute;z-index:2;pointer-events:none;opacity:0;background-repeat:no-repeat}
+.seal-h.l{clip-path:polygon(0 0,54% 0,46% 100%,0 100%)}
+.seal-h.r{clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%)}
+.hero.crack .seal-h.l{animation:crackL .66s cubic-bezier(.25,.7,.3,1) forwards}
+.hero.crack .seal-h.r{animation:crackR .66s cubic-bezier(.25,.7,.3,1) forwards}
+@keyframes crackL{0%{opacity:1;transform:none}42%{opacity:1;transform:translate(-5%,-3%) rotate(-4deg)}
+  100%{opacity:0;transform:translate(-17%,-11%) rotate(-13deg)}}
+@keyframes crackR{0%{opacity:1;transform:none}42%{opacity:1;transform:translate(4%,2%) rotate(3deg)}
+  100%{opacity:0;transform:translate(14%,9%) rotate(11deg)}}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:38%;pointer-events:none;z-index:1;
   background:linear-gradient(to bottom,transparent,var(--fade-to));}
-.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:26%;pointer-events:none;
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:26%;pointer-events:none;z-index:1;
   background:linear-gradient(to bottom,rgba(255,252,246,.55),transparent)}
 .hero .sheen{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
   background:linear-gradient(104deg,transparent 34%,rgba(255,248,222,.62) 47%,rgba(255,206,110,.30) 53%,transparent 66%);
@@ -152,9 +164,6 @@ main{position:relative;z-index:3}
 .pin-card figcaption{position:absolute;left:0;right:0;bottom:6px;font-family:'Cormorant Garamond',serif;
   font-style:italic;font-size:11px;color:var(--card-ink);opacity:.85}
 
-.desk-env-old{position:absolute;left:4%;top:4%;width:24%;z-index:1;transform:rotate(-8deg);
-  filter:drop-shadow(0 9px 14px rgba(18,7,2,.55))}
-.desk-env img{display:block;width:100%;height:auto;border-radius:3px;aspect-ratio:1.5/1;object-fit:cover}
 .wax{overflow:visible}
 .wax::after{content:"";position:absolute;left:-4%;top:-4%;right:-4%;bottom:-4%;border-radius:50%;pointer-events:none;
   background:linear-gradient(112deg,transparent 34%,rgba(255,246,214,.85) 47%,rgba(255,214,140,.55) 53%,transparent 66%);
@@ -163,11 +172,6 @@ main{position:relative;z-index:3}
 @keyframes sealsheen{0%{opacity:0;transform:translateX(-38%)}22%{opacity:.95}48%{opacity:0;transform:translateX(38%)}100%{opacity:0;transform:translateX(38%)}}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(20,6,12,.86);
-  opacity:0;pointer-events:none;transition:opacity .3s ease}
-.lb.on{opacity:1;pointer-events:auto}
-.lb img{max-width:88vw;max-height:76vh;border:6px solid #fff;box-shadow:0 34px 70px rgba(0,0,0,.72),0 6px 14px rgba(0,0,0,.45);transform:perspective(1100px) rotateX(6deg) rotateY(-8deg) scale(.9);transition:transform .42s cubic-bezier(.2,.9,.2,1)}
-.lb.on img{transform:perspective(1100px) rotateX(4deg) rotateY(-5deg) scale(1)}
 
 /* letter */
 .letter-sec{padding-bottom:64px}
@@ -323,9 +327,6 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
  filter:drop-shadow(0 2px 2px rgba(10,3,5,.8)) drop-shadow(0 0 6px rgba(255,206,120,.25))}
 /* soft merge into the maroon page: maroon -> dark wood, edges only */
 .desk-stage{position:absolute;inset:0;line-height:normal}
-.desk-env-gone{display:none;position:absolute;left:73%;top:42%;transform:translate(-50%,-50%) rotate(-7deg);width:34%;z-index:12;
-  cursor:pointer;transition:transform .8s cubic-bezier(.2,.85,.24,1);filter:drop-shadow(0 12px 14px rgba(18,7,3,.72)) drop-shadow(0 3px 4px rgba(18,7,3,.5))}
-.desk-env img{display:block;width:100%;height:auto;border-radius:3px;aspect-ratio:1.5/1;object-fit:cover}
 .desk-env.open{transform:translate(-50%,-50%) rotate(-4deg) scale(1.05)}
 .desk-stage .pin-card{position:absolute;padding:5px 5px 17px;margin:0;background:var(--card);overflow:hidden;
   box-shadow:0 1px 1px rgba(4,1,2,.9),0 2px 4px rgba(4,1,2,.72),0 6px 14px rgba(4,1,2,.46),0 15px 28px rgba(4,1,2,.26);
@@ -474,6 +475,9 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
   <main>
     <section class="hero" id="hero">
+      <div class="hero-cover" id="heroCover"></div>
+      <div class="seal-h l" id="sealL"></div>
+      <div class="seal-h r" id="sealR"></div>
       <p class="eyebrow">made by hand</p>
       <p class="prelude">a letter for you</p>
       <h1 class="name">Mariam Magdy</h1>
@@ -597,7 +601,27 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
   var hero=document.getElementById('hero'), envWrap=document.getElementById('envWrap'), opened=false;
   var hintEl=document.querySelector('.tap-hint span');
   var CLOSED='../assets/img/env-photo-closed.webp', OPEN='../assets/img/env-photo-open.webp';
-  function setPhoto(isOpen){ hero.style.backgroundImage = 'url("' + (isOpen?OPEN:CLOSED) + '")'; }
+  var heroCover=document.getElementById('heroCover'), sealL=document.getElementById('sealL'), sealR=document.getElementById('sealR');
+  var IMG_W=760, IMG_H=967, SEAL_BOX=[212,330,548,645];
+  hero.style.backgroundImage='url("'+OPEN+'")';
+  if(heroCover) heroCover.style.backgroundImage='url("'+CLOSED+'")';
+  function layoutSeal(){
+    if(!sealL) return;
+    var w=hero.clientWidth, h=hero.clientHeight;
+    var sc=Math.max(w/IMG_W,h/IMG_H);
+    var ox=(w-IMG_W*sc)/2, oy=(h-IMG_H*sc)*0.42;
+    var x=ox+SEAL_BOX[0]*sc, y=oy+SEAL_BOX[1]*sc;
+    var sw=(SEAL_BOX[2]-SEAL_BOX[0])*sc, sh=(SEAL_BOX[3]-SEAL_BOX[1])*sc;
+    [sealL,sealR].forEach(function(el){
+      el.style.left=x+'px'; el.style.top=y+'px'; el.style.width=sw+'px'; el.style.height=sh+'px';
+      el.style.backgroundImage='url("'+CLOSED+'")';
+      el.style.backgroundSize=(IMG_W*sc)+'px '+(IMG_H*sc)+'px';
+      el.style.backgroundPosition=(ox-x)+'px '+(oy-y)+'px';
+    });
+  }
+  layoutSeal();
+  window.addEventListener('resize',layoutSeal,{passive:true});
+  function setPhoto(isOpen){ if(heroCover) heroCover.style.opacity = isOpen?'0':'1'; }
   function waxCrack(){
     try{
       var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
@@ -614,10 +638,13 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
     if(!opened){ opened=true; hero.classList.add('open'); setTimeout(function(){hero.classList.add('opened')},120); }
     else { hero.classList.toggle('opened'); }
     setPhoto(hero.classList.contains('opened'));
+    if(hero.classList.contains('opened')){
+      hero.classList.remove('crack'); void hero.offsetWidth; hero.classList.add('crack');
+      setTimeout(function(){ hero.classList.remove('crack'); },800);
+    }
     if(!hero.dataset.cracked){ hero.dataset.cracked='1'; waxCrack(); }
     if(navigator.vibrate)navigator.vibrate(8);
   }
-  hero.style.backgroundImage='url("'+CLOSED+'")';
   envWrap.addEventListener('click',openEnv);
   var nearIO=new IntersectionObserver(function(es){es.forEach(function(e){
     hero.classList.toggle('near', e.isIntersecting && !opened);
@@ -782,23 +809,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
         }
       }catch(e){}
     }
-    function placeChar(){
-      if(!charEl) return;
-      var decks=document.querySelectorAll('#carousel .deck');
-      var trs=document.querySelectorAll('#carousel .track');
-      var playing=document.querySelector('#carousel .track.playing');
-      var i=playing?Array.prototype.indexOf.call(trs,playing):(typeof cur==='number'?cur:0);
-      if(i<0||i>=decks.length) i=0;
-      var d=decks[i]; if(!d) return;
-      var song=document.querySelector('.song');
-      var sr=song.getBoundingClientRect(), dr=d.getBoundingClientRect();
-      var baseTop=sr.top+charEl.offsetTop, baseLeft=sr.left+charEl.offsetLeft;
-      var headH=charEl.offsetHeight*0.37;
-      charEl.style.setProperty('--peek',Math.round(dr.top-(baseTop+headH))+'px');
-      /* .char sits at left:50% and the -50% translate is applied in the same transform,
-         so the rendered centre is baseLeft + peekX: aim peekX at the deck centre. */
-      charEl.style.setProperty('--peekX',Math.round((dr.left+dr.width/2)-baseLeft)+'px');
-    }
+    
     var walking=false;
     function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
     function hideBub(){ if(bub) bub.classList.remove('on'); }
@@ -854,8 +865,8 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
            has scrolled away, and only then does the finale character knock its way in. */
         var finSec=document.getElementById('finale'), lastGone=null;
         function syncChars(){
-          var r=finSec.getBoundingClientRect();
-          var gone=r.top<window.innerHeight*0.58;
+          var r=finSec.getBoundingClientRect(), ih=window.innerHeight;
+          var gone=(r.top < ih*0.34) && (r.bottom > ih*0.45);
           if(gone===lastGone) return;
           lastGone=gone;
           if(gone){
@@ -871,6 +882,9 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
           }
         }
         window.addEventListener('scroll',function(){ window.requestAnimationFrame(syncChars); },{passive:true});
+        if('IntersectionObserver' in window){
+          new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
+        }
         syncChars();
         charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.toggle('on'); knockSound(); });
       }
