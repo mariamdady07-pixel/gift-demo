@@ -731,7 +731,9 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       var baseTop=sr.top+charEl.offsetTop, baseLeft=sr.left+charEl.offsetLeft;
       var headH=charEl.offsetHeight*0.40;
       charEl.style.setProperty('--peek',Math.round(dr.top-(baseTop+headH))+'px');
-      charEl.style.setProperty('--peekX',Math.round((dr.left+dr.width/2)-(baseLeft+charEl.offsetWidth/2))+'px');
+      /* .char sits at left:50% and the -50% translate is applied in the same transform,
+         so the rendered centre is baseLeft + peekX: aim peekX at the deck centre. */
+      charEl.style.setProperty('--peekX',Math.round((dr.left+dr.width/2)-baseLeft)+'px');
     }
     var walking=false;
     function enterSeq(){
