@@ -552,20 +552,18 @@ transform:rotate(0deg) translateY(-40%)}
 -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 46%,rgba(0,0,0,0) 76%);
 mask-image:linear-gradient(to bottom,#000 0%,#000 46%,rgba(0,0,0,0) 76%)}
 .char.top-mode.on{transform:rotate(0deg) !important;animation:topIn 1s cubic-bezier(.22,.9,.24,1) !important}
-/* v14: section dividers — three variants, OFF by default; switched on by adding dv1/dv2/dv3 to <html> */
-.dv1 .sec + .sec:before,.dv1 .finale:before{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
-width:min(76%,300px);height:1px;
-background:linear-gradient(90deg,rgba(214,175,110,0),rgba(224,190,132,.85) 22%,rgba(224,190,132,.85) 78%,rgba(214,175,110,0))}
-.dv1 .sec + .sec:after,.dv1 .finale:after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
-width:27px;height:25px;background:url(../assets/seal-sm.webp) center/contain no-repeat;
-filter:drop-shadow(0 2px 5px rgba(12,3,6,.55))}
-.dv2 .sec + .sec,.dv2 .finale{background-image:linear-gradient(180deg,rgba(29,16,21,.9),rgba(29,16,21,.35) 46px,rgba(29,16,21,0) 108px)}
-.dv2 .sec + .sec:before,.dv2 .finale:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
-background:linear-gradient(90deg,rgba(241,221,224,0),rgba(241,221,224,.22),rgba(241,221,224,0))}
-.dv3 .sec + .sec:before,.dv3 .finale:before{content:"";position:absolute;left:-6%;right:-6%;top:-8px;height:40px;
-background:url(../assets/torn.png) repeat-x left top/300px auto;opacity:.5;
--webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+/* v18: one merged separator between every page — soft shadow dip + gold hairline + small rose */
+.sec + .sec:before,.sec + .finale:before,.sec + .letter-stage:before,.sec + section:before{content:"";position:absolute;left:-8%;right:-8%;top:-78px;height:156px;
+pointer-events:none;
+background:radial-gradient(58% 50% at 50% 50%,rgba(6,1,3,.92) 0%,rgba(6,1,3,.62) 38%,rgba(6,1,3,.22) 66%,rgba(6,1,3,0) 84%);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.sec + .sec:after,.sec + .finale:after,.sec + .letter-stage:after,.sec + section:after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+width:min(78%,306px);height:26px;
+background:url(../assets/seal-sm.webp) center/26px 24px no-repeat,
+linear-gradient(90deg,rgba(214,175,110,0),rgba(228,196,140,.9) 20%,rgba(228,196,140,.9) 80%,rgba(214,175,110,0)) center/100% 1px no-repeat;
+filter:drop-shadow(0 3px 7px rgba(6,1,3,.75));
+pointer-events:none}
 /* v15: a separate head-and-shoulder asset (no torso, nothing to clip) */
 .char{left:var(--cx,-56px) !important;right:auto !important;top:var(--cy,29%) !important;width:112px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
