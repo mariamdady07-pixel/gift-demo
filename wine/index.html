@@ -441,8 +441,8 @@ border-left:5px solid transparent;border-right:5px solid transparent;border-top:
 footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important}
 /* v6: desk scene, photo spacing, docked disc, head-only character */
 .desk-book{display:none !important}
-.desk{margin:-120px 0 0 !important}
-.desk-stage{top:58% !important}
+.desk{margin:0 !important}
+.desk-stage{top:0 !important;bottom:0 !important}
 .desk-shade{background:linear-gradient(178deg,rgba(41,17,26,.20) 0%,rgba(41,17,26,.16) 42%,rgba(29,16,21,.34) 80%,rgba(29,16,21,.52) 100%) !important}
 .collage{height:calc(100vw * 1.52) !important}
 .collage .pg{width:40% !important;left:var(--x2) !important;top:var(--y2) !important}
@@ -567,13 +567,13 @@ background:url(../assets/torn.png) repeat-x left top/300px auto;opacity:.5;
 -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
 mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 /* v15: a separate head-and-shoulder asset (no torso, nothing to clip) */
-.char{left:-58px !important;right:auto !important;top:46% !important;width:118px !important;z-index:45 !important;
+.char{left:-64px !important;right:auto !important;top:29% !important;width:112px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
 .char.on{transform:rotate(-16deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
 .char.off{transform:translateX(-118%) rotate(-16deg) !important;opacity:0 !important}
 .char img{clip-path:none !important;transform:none !important;-webkit-mask-image:none !important;mask-image:none !important;
 filter:drop-shadow(0 6px 12px rgba(12,3,6,.5)) !important}
-.char.top-mode{left:calc(50% - 72px) !important;right:auto !important;top:-6px !important;width:144px !important;z-index:35 !important}
+.char.top-mode{position:absolute !important;left:calc(50% - 66px) !important;right:auto !important;top:0 !important;width:132px !important;z-index:35 !important}
 .char.top-mode img{clip-path:none !important;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
 </style>
 <meta property="og:title" content="a letter for you">
@@ -651,11 +651,11 @@ filter:drop-shadow(0 6px 12px rgba(12,3,6,.5)) !important}
 <div class="desk-photo-wrap"><img class="desk-photo" src="../assets/desk-scene2.webp" alt="" loading="lazy" decoding="async"><div class="desk-shade"></div><div class="desk-fade"></div></div>
 <div class="desk-stage">
 <div class="desk-book"><div class="bk-cover"><div class="bk-spine"></div><div class="bk-env"><div class="env"></div></div><img class="bk-seal" src="../assets/seal-sm.webp" alt="" loading="lazy" decoding="async"></div></div>
-<figure class="pin-card" style="left:4%;top:29%;width:25%;--r:-3deg;--lr:-7deg;z-index:6"><img src="../assets/img/hands.webp" alt="" loading="lazy" decoding="async" style="object-position:28% 42%"></figure>
-<figure class="pin-card" style="left:37%;top:25%;width:23%;--r:2.5deg;--lr:6deg;z-index:6"><img src="../assets/img/sunset.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 34%"></figure>
-<figure class="pin-card" style="left:63%;top:34%;width:24%;--r:-2deg;--lr:-5deg;z-index:8"><img src="../assets/img/coffee.webp" alt="" loading="lazy" decoding="async" style="object-position:62% 36%"></figure>
-<figure class="pin-card" style="left:11%;top:56%;width:26%;--r:3deg;--lr:7deg;z-index:9"><img src="../assets/img/roses.webp" alt="" loading="lazy" decoding="async" style="object-position:38% 58%"></figure>
-<figure class="pin-card" style="left:47%;top:61%;width:25%;--r:-2.5deg;--lr:-6deg;z-index:8"><img src="../assets/img/street.webp" alt="" loading="lazy" decoding="async" style="object-position:56% 52%"></figure>
+<figure class="pin-card" style="left:5%;top:36%;width:25%;--r:-3deg;--lr:-7deg;z-index:6"><img src="../assets/img/hands.webp" alt="" loading="lazy" decoding="async" style="object-position:28% 42%"></figure>
+<figure class="pin-card" style="left:36%;top:31%;width:23%;--r:2.5deg;--lr:6deg;z-index:6"><img src="../assets/img/sunset.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 34%"></figure>
+<figure class="pin-card" style="left:64%;top:40%;width:24%;--r:-2deg;--lr:-5deg;z-index:8"><img src="../assets/img/coffee.webp" alt="" loading="lazy" decoding="async" style="object-position:62% 36%"></figure>
+<figure class="pin-card" style="left:10%;top:55%;width:26%;--r:3deg;--lr:7deg;z-index:9"><img src="../assets/img/roses.webp" alt="" loading="lazy" decoding="async" style="object-position:38% 58%"></figure>
+<figure class="pin-card" style="left:46%;top:58%;width:25%;--r:-2.5deg;--lr:-6deg;z-index:8"><img src="../assets/img/street.webp" alt="" loading="lazy" decoding="async" style="object-position:56% 52%"></figure>
 </div>
 </div>
 </section>
