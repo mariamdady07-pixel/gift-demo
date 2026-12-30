@@ -280,7 +280,8 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .spill .pin-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .spill .pin-card figcaption{position:absolute;left:0;right:0;bottom:8px;font-size:10px;letter-spacing:.02em;
   font-style:italic;color:#5b4238;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-.spill-hint{margin:2px 0 0;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--hint)}
+.spill-hint{margin:6px 0 0;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);opacity:.9}
+.spill-hint b{font-weight:400;opacity:1}
 
 /* ===== desk section ===== */
 .desk-sec{position:relative;padding:44px 0 0}
@@ -502,7 +503,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
         <figure class="pin-card" style="--r:-2.5deg"><img src="../assets/img/coffee.webp" alt="" loading="lazy" decoding="async"><figcaption>coffee, again</figcaption></figure>
         <figure class="pin-card" style="--r:4deg"><img src="../assets/img/street.webp" alt="" loading="lazy" decoding="async"><figcaption>the walk home</figcaption></figure>
       </div>
-      <p class="spill-hint">swipe · tap a photo</p>
+      <p class="spill-hint"><b>swipe</b> &middot; tap a photo</p>
     </section>
 
     <section class="sec desk-sec reveal" id="gallery">
@@ -818,10 +819,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       if(charEnd){
         /* one character on screen at a time: the songs character hides once the songs section
            has scrolled away, and only then does the finale character knock its way in. */
-        var songSec=document.getElementById('songSec'), lastGone=null;
+        var finSec=document.getElementById('finale'), lastGone=null;
         function syncChars(){
-          var r=songSec.getBoundingClientRect();
-          var gone=r.bottom<110;
+          var r=finSec.getBoundingClientRect();
+          var gone=r.top<window.innerHeight*0.58;
           if(gone===lastGone) return;
           lastGone=gone;
           if(gone){
