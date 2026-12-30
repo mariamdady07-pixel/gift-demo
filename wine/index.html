@@ -733,8 +733,11 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       charEl.style.setProperty('--peek',Math.round(dr.top-(baseTop+headH))+'px');
       charEl.style.setProperty('--peekX',Math.round((dr.left+dr.width/2)-(baseLeft+charEl.offsetWidth/2))+'px');
     }
+    var walking=false;
     function enterSeq(){
       if(!charEl) return;
+      walking=true;
+      setTimeout(function(){walking=false;},2150);
       charEl.classList.remove('char-in','char-knock','char-point','char-peek');
       void charEl.offsetWidth;
       charEl.classList.add('char-in');
@@ -742,9 +745,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       setTimeout(function(){charEl.classList.remove('char-knock');charEl.classList.add('char-point');if(bub)bub.classList.add('on');},2050);
       setTimeout(function(){if(bub)bub.classList.remove('on');},3600);
     }
-    function peekSoon(delay){
+    function peekSoon(delay,force){
       setTimeout(function(){
         if(!charEl||!isPlaying) return;
+        if(walking&&!force) return;
         placeChar();
         charEl.classList.remove('char-point');
         charEl.classList.add('char-peek');
@@ -760,7 +764,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
       /* every record tap: walk in again, knock, then peek above THAT record */
       document.querySelectorAll('#carousel .track').forEach(function(tr){
-        tr.addEventListener('click',function(){ enterSeq(); peekSoon(2300); });
+        tr.addEventListener('click',function(){ enterSeq(); peekSoon(2250,true); });
       });
       document.getElementById('play').addEventListener('click',function(){ peekSoon(60); });
 
