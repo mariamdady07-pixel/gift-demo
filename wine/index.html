@@ -828,7 +828,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       void charEl.offsetWidth;
       charEl.classList.add('char-in');
       setTimeout(function(){charEl.classList.add('char-knock');knockSound();},1180);
-      setTimeout(function(){charEl.classList.remove('char-knock');charEl.classList.add('char-point');showBub('شغلي الأغاني');},2050);
+      setTimeout(function(){charEl.classList.remove('char-knock');charEl.classList.add('char-point');},2050);
       setTimeout(function(){hideBub();},6000);
     }
     function peekSoon(delay,force){
@@ -859,7 +859,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
       /* every record tap: walk in again, knock, then peek above THAT record */
       document.querySelectorAll('#carousel .track').forEach(function(tr){
-        tr.addEventListener('click',function(){ charShow(); enterSeq(); peekSoon(2250,true); });
+        tr.addEventListener('click',function(){ charShow(); peekSoon(60,true); });
       });
       document.getElementById('play').addEventListener('click',function(){ charShow(); peekSoon(60); });
       charEl.addEventListener('click',function(e){ e.stopPropagation(); showBub('شغلي الأغاني'); knockSound(); setTimeout(charHide,1500); });
