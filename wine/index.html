@@ -492,7 +492,7 @@ background:conic-gradient(from 20deg, rgba(255,255,255,.09), rgba(255,255,255,0)
 background:radial-gradient(circle at 50% 40%,#8E3A50 0 58%,#702B40 59% 100%);
 box-shadow:0 0 0 2px rgba(241,221,224,.18), 0 6px 14px rgba(0,0,0,.55)}
 .pdisc .art:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#1D1015;box-shadow:0 0 0 1px rgba(241,221,224,.4)}
-.arm{position:absolute;right:22px;top:0;width:3px;height:49%;border-radius:3px;transform:rotate(-17deg);transform-origin:50% 0;
+.arm{position:absolute;right:22px;top:0;width:3px;height:49%;border-radius:3px;transform:rotate(29deg);transform-origin:50% 0;
 background:linear-gradient(180deg,rgba(241,221,224,.92),rgba(241,221,224,.28));box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none}
 .arm:before{content:"";position:absolute;left:-5px;top:-9px;width:13px;height:13px;border-radius:50%;background:#F1DDE0;opacity:.92}
 .arm:after{content:"";position:absolute;left:-5px;bottom:-10px;width:13px;height:15px;border-radius:4px;background:#F1DDE0;opacity:.92;
@@ -603,6 +603,16 @@ color:#D28B96;text-shadow:0 0 10px rgba(210,139,150,.35);animation:hfUp linear f
 8%{opacity:.85}
 55%{opacity:.7}
 100%{transform:translate3d(var(--dx),calc(-1 * (100vh + 60px)),0) scale(1.05) rotate(var(--rot));opacity:0}}
+/* v24: hearts behind the words, a stronger main button, room for the bubble */
+.heartfield{z-index:1 !important}
+#finale{padding-top:34px !important}
+#finale .char-end,#finale .big,#finale .sm,#finale .love,#finale footer{position:relative !important;z-index:3 !important}
+#finale .love-too{background:linear-gradient(180deg,#A64C61 0%,#7C3046 100%) !important;color:#F7E7E9 !important;
+border:1px solid rgba(241,221,224,.55) !important;font-weight:700 !important;font-size:15px !important;
+letter-spacing:.14em !important;padding:17px 30px !important;border-radius:999px !important;
+box-shadow:0 14px 30px rgba(6,1,3,.55),inset 0 1px 0 rgba(241,221,224,.28) !important;
+text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#finale .love-too .ht{color:#F1DDE0 !important;font-size:15px !important}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -963,11 +973,12 @@ var md=t&&t.querySelector('.tmeta'), ab=document.getElementById('partB'), as=doc
 if(ab) ab.textContent = nm ? nm.textContent : '';
 if(as) as.textContent = md ? md.textContent : '';
 var d=au.duration, c=au.currentTime;
-if(pfill) pfill.style.width = (d ? Math.min(100,(c/d)*100) : 0)+'%';
-if(ptime) ptime.textContent = fmt(c)+' / '+fmt(d);
+var hasD = isFinite(d) && d>0;
+if(pfill) pfill.style.width = (hasD ? Math.min(100,(c/d)*100) : 0)+'%';
+if(ptime) ptime.textContent = hasD ? (fmt(c)+' / '+fmt(d)) : fmt(c);
 var pcur=document.getElementById('pcur'), ptot=document.getElementById('ptot');
 if(pcur) pcur.textContent = fmt(c);
-if(ptot) ptot.textContent = fmt(d);
+if(ptot && hasD) ptot.textContent = fmt(d);
 }
 function syncBar(){ if(pbar) pbar.classList.toggle('on', inSongs && playedOnce); }
 if(pbar){
