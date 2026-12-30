@@ -438,6 +438,25 @@ border-left:5px solid transparent;border-right:5px solid transparent;border-top:
 .finale{padding-bottom:26px !important}
 .finale + footer{margin-top:0 !important;padding-top:10px !important}
 footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important}
+/* v6: desk scene, photo spacing, docked disc, head-only character */
+.desk-book{display:none !important}
+.desk{margin:-120px 0 0 !important}
+.desk-stage{top:50% !important}
+.desk-shade{background:linear-gradient(178deg,rgba(41,17,26,.20) 0%,rgba(41,17,26,.16) 42%,rgba(29,16,21,.34) 80%,rgba(29,16,21,.52) 100%) !important}
+.collage{height:calc(100vw * 1.52) !important}
+.collage .pg{width:40% !important;left:var(--x2) !important;top:var(--y2) !important}
+.collage .pg:nth-child(1){--x2:2%;--y2:0%}
+.collage .pg:nth-child(2){--x2:56%;--y2:9%}
+.collage .pg:nth-child(3){--x2:4%;--y2:41%}
+.collage .pg:nth-child(4){--x2:54%;--y2:50%}
+.char img{clip-path:inset(0 0 73% 0);transform:rotate(-8deg);transform-origin:100% 70%}
+.char.top-mode img{clip-path:inset(0 0 56% 0) !important;transform:none !important}
+.carousel.has-play{padding:0 !important;margin:0 !important;height:0 !important;overflow:hidden !important;opacity:0 !important;transition:opacity .35s ease}
+.pdisc{width:34px;height:34px;border-radius:50%;flex:0 0 auto;position:relative;
+background:radial-gradient(circle at 50% 50%,#8E3A50 0 34%,#2a1018 35% 100%);
+box-shadow:inset 0 0 0 1px rgba(241,221,224,.28);animation:spin 3.6s linear infinite}
+.pdisc:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#F1DDE0;opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -511,7 +530,7 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 <h2>on my desk</h2>
 <p class="cap">where I write to you</p>
 <div class="desk">
-<div class="desk-photo-wrap"><img class="desk-photo" src="../assets/desk-real.webp" alt="" loading="lazy" decoding="async"><div class="desk-shade"></div><div class="desk-fade"></div></div>
+<div class="desk-photo-wrap"><img class="desk-photo" src="../assets/desk-scene2.webp" alt="" loading="lazy" decoding="async"><div class="desk-shade"></div><div class="desk-fade"></div></div>
 <div class="desk-stage">
 <div class="desk-book"><div class="bk-cover"><div class="bk-spine"></div><div class="bk-env"><div class="env"></div></div><img class="bk-seal" src="../assets/seal-sm.webp" alt="" loading="lazy" decoding="async"></div></div>
 <figure class="pin-card" style="left:4%;top:29%;width:25%;--r:-3deg;--lr:-7deg;z-index:6"><img src="../assets/img/hands.webp" alt="" loading="lazy" decoding="async" style="object-position:28% 42%"></figure>
@@ -541,6 +560,7 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 </div>
 </div>
 <div class="pbar" id="pbar">
+<span class="pdisc" id="pdisc" aria-hidden="true"></span>
 <button class="pstep" id="prev" aria-label="Previous">&#8249;</button>
 <button class="pbtn" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
 <button class="pstep" id="next" aria-label="Next">&#8250;</button>
@@ -840,7 +860,14 @@ o.start(t); o.stop(t+0.16);
 /* voice lines: real recordings in assets/ (swap the files to change the voice) */
 var voiceLove=document.getElementById('voiceLove'), voiceSongs=document.getElementById('voiceSongs');
 function playVoice(el){
-try{ if(!el) return; el.currentTime=0; var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+if(!el) return;
+try{
+el.muted=false; el.volume=1;
+if(el.readyState===0){ try{ el.load(); }catch(e){} }
+if(el.readyState>0){ try{ el.currentTime=0; }catch(e){} }
+var pr=el.play();
+if(pr&&pr.catch) pr.catch(function(){ setTimeout(function(){ try{ el.play().catch(function(){}); }catch(e){} },120); });
+}catch(e){}
 }
 function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
 function hideBub(){ if(bub) bub.classList.remove('on'); }
