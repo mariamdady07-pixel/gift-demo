@@ -382,9 +382,9 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
 /* ===== songs: 3-track swipe carousel ===== */
 .song{text-align:center;padding-bottom:28px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.carousel{display:flex;justify-content:center;align-items:flex-start;gap:20px;padding:6px 16px 2px;margin:16px 0 0}
+.carousel{display:flex;justify-content:center;align-items:flex-start;gap:34px;padding:6px 16px 2px;margin:22px 0 0}
 .track{flex:0 0 auto;display:grid;place-items:center;padding:0;width:96px}
-.track .deck{position:relative;width:96px;height:96px;aspect-ratio:1/1;margin:0;cursor:pointer;flex:0 0 auto}
+.track .deck{position:relative;width:96px;height:96px;aspect-ratio:1/1;margin:0;cursor:pointer;flex:0 0 auto;transition:transform .6s cubic-bezier(.2,.85,.24,1),opacity .5s ease,filter .5s ease}
 .track .disc{animation-play-state:paused}
 .track .label{width:48%;height:48%;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .track .label b{font-size:9px;line-height:1.05;letter-spacing:0;padding:0 3px;max-width:100%;overflow-wrap:anywhere}
@@ -445,6 +445,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .char-end .sign:after{content:"";position:absolute;left:50%;top:100%;width:0;height:0;transform:translateX(-50%);
   border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--ink)}
 .carousel{position:relative;z-index:2}
+.track.playing .deck{transform:scale(1.16) translateY(-6px);z-index:5}
+.carousel.has-play .track:not(.playing) .deck{transform:scale(.84);opacity:.52;filter:saturate(.7)}
+.track{transition:margin .55s cubic-bezier(.2,.85,.24,1)}
+.carousel.has-play .track:not(.playing){margin:0 8px}
 .finale{position:relative}
 
 
@@ -777,9 +781,9 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       if(k!==cur){ carousel.scrollTo({left:t.offsetLeft-(carousel.clientWidth-t.offsetWidth)/2,behavior:'smooth'}); }
       select(k,true);
     }); });
-    au.addEventListener('play',function(){ isPlaying=true; setIcon(true); tracks[cur].classList.add('playing'); });
-    au.addEventListener('pause',function(){ isPlaying=false; setIcon(false); tracks.forEach(function(t){t.classList.remove('playing')}); });
-    au.addEventListener('ended',function(){ isPlaying=false; setIcon(false); tracks.forEach(function(t){t.classList.remove('playing')}); });
+    au.addEventListener('play',function(){ isPlaying=true; setIcon(true); if(carousel)carousel.classList.add('has-play'); tracks[cur].classList.add('playing'); });
+    au.addEventListener('pause',function(){ isPlaying=false; setIcon(false); if(carousel)carousel.classList.remove('has-play'); tracks.forEach(function(t){t.classList.remove('playing')}); });
+    au.addEventListener('ended',function(){ isPlaying=false; setIcon(false); if(carousel)carousel.classList.remove('has-play'); tracks.forEach(function(t){t.classList.remove('playing')}); });
     playBtn.addEventListener('click',function(){
       if(isPlaying){ au.pause(); return; }
       if(!au.getAttribute('src')) au.src=tracks[cur].getAttribute('data-src');
