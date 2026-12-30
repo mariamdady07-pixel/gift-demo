@@ -508,6 +508,16 @@ font-family:'EB Garamond',serif !important;white-space:normal !important;text-al
 .prow{justify-content:flex-start !important;gap:20px !important;margin-top:6px !important}
 .prow .pbtn{width:44px !important;height:44px !important}
 .prow .pstep{width:32px !important;height:32px !important;font-size:22px !important}
+/* v9: character — half face from the LEFT edge; head+neck+shoulder from the TOP when a song plays */
+.char{left:-52px !important;right:auto !important;top:46% !important;transform:translateX(-140%);opacity:0}
+.char.on{transform:none !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
+@keyframes sideInL{0%{transform:translateX(-140%)}62%{transform:translateX(6%)}100%{transform:translateX(0)}}
+.char.off{transform:translateX(-140%) !important;opacity:0 !important}
+.char img{clip-path:inset(0 0 64% 0) !important;transform:rotate(6deg) !important;transform-origin:0 55% !important}
+.char-bub{left:calc(100% + 10px) !important;right:auto !important;top:6px !important;transform:translate(-8px,0) scale(.9) !important}
+.char-bub.on{transform:translate(0,0) scale(1) !important}
+.char.top-mode{left:calc(50% - 60px) !important;right:auto !important;top:0 !important;width:120px !important}
+.char.top-mode img{clip-path:inset(0 0 26% 0) !important;transform:none !important}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
