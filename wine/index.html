@@ -477,9 +477,9 @@ box-shadow:0 12px 30px rgba(6,1,3,.45);opacity:1;pointer-events:auto;z-index:25}
 .song h2,.song .cap{transition:opacity .45s ease}
 /* v8: vinyl player — big disc left, name / heart / line / times / controls right */
 .pbar{gap:16px !important;padding:18px 18px 16px !important;align-items:center !important;border-radius:22px !important;
-background:rgba(29,16,21,.55) !important;width:100% !important;margin:10px 0 0 !important}
-.pwrap{position:relative;flex:0 0 auto;width:132px;height:132px}
-.pdisc{width:132px !important;height:132px !important;border-radius:50% !important;position:relative;display:block;flex:none !important;
+background:rgba(29,16,21,.55) !important;width:calc(100% + 50px) !important;margin:12px 0 0 -25px !important}
+.pwrap{position:relative;flex:0 0 auto;width:140px;height:140px}
+.pdisc{width:140px !important;height:140px !important;border-radius:50% !important;position:relative;display:block;flex:none !important;
 background:repeating-radial-gradient(circle at 50% 50%, rgba(241,221,224,.065) 0 1px, rgba(0,0,0,0) 1px 4px),
 radial-gradient(circle at 50% 50%, #341019 0 38%, #1e0c13 64%, #2a1018 100%) !important;
 box-shadow:0 12px 28px rgba(6,1,3,.6), inset 0 0 0 1px rgba(241,221,224,.12) !important;
@@ -491,7 +491,7 @@ background:conic-gradient(from 20deg, rgba(255,255,255,.09), rgba(255,255,255,0)
 background:#421B29 url(../assets/char-sm.webp) center 16%/cover;
 box-shadow:0 0 0 2px rgba(241,221,224,.18), 0 6px 14px rgba(0,0,0,.55)}
 .pdisc .art:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#1D1015;box-shadow:0 0 0 1px rgba(241,221,224,.4)}
-.arm{position:absolute;right:10px;top:-8px;width:3px;height:44%;border-radius:3px;transform:rotate(24deg);transform-origin:50% 0;
+.arm{position:absolute;right:16px;top:4px;width:3px;height:38%;border-radius:3px;transform:rotate(28deg);transform-origin:50% 0;
 background:linear-gradient(180deg,rgba(241,221,224,.92),rgba(241,221,224,.28));box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none}
 .arm:before{content:"";position:absolute;left:-5px;top:-9px;width:13px;height:13px;border-radius:50%;background:#F1DDE0;opacity:.92}
 .arm:after{content:"";position:absolute;left:-5px;bottom:-10px;width:13px;height:15px;border-radius:4px;background:#F1DDE0;opacity:.92;
@@ -870,7 +870,7 @@ var pcur=document.getElementById('pcur'), ptot=document.getElementById('ptot');
 if(pcur) pcur.textContent = fmt(c);
 if(ptot) ptot.textContent = fmt(d);
 }
-function syncBar(){ if(pbar) pbar.classList.toggle('on', inSongs); }
+function syncBar(){ if(pbar) pbar.classList.toggle('on', inSongs && isPlaying); }
 if(pbar){
 var songSec=document.getElementById('songSec');
 if('IntersectionObserver' in window && songSec){
