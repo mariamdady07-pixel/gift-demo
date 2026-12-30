@@ -266,7 +266,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .spill{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 22px 8px;margin:6px -22px 0;
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
 .spill::-webkit-scrollbar{display:none}
-.spill .pin-card{position:relative;display:block;flex:0 0 44%;width:44%;margin:0;padding:9px 9px 34px;scroll-snap-align:center;
+.spill .pin-card{position:relative;display:block;flex:0 0 40%;width:40%;margin:0;padding:9px 9px 34px;scroll-snap-align:center;
   background:var(--card);border-radius:1px;
   box-shadow:0 1px 3px rgba(6,1,3,.75),0 5px 12px rgba(6,1,3,.5),0 18px 34px rgba(6,1,3,.32);
   opacity:0;transform:translateY(26px) scale(.94) rotate(0deg);
@@ -279,7 +279,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .photos-sec.in .spill .pin-card{opacity:1;transform:rotate(var(--r,0deg))}
 .spill .pin-card.lift{transform:rotate(calc(var(--r,0deg) * 1.2)) translateY(-8px) scale(1.02);z-index:20;
   box-shadow:0 3px 8px rgba(6,1,3,.7),0 20px 34px rgba(6,1,3,.5)}
-.spill .pin-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.spill .pin-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .spill .pin-card figcaption{position:absolute;left:0;right:0;bottom:8px;font-size:10px;letter-spacing:.02em;
   font-style:italic;color:#5b4238;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .spill-hint{margin:8px 0 0;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#F2DEE0;opacity:1}
@@ -331,7 +331,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
   transition:transform .5s cubic-bezier(.2,.85,.24,1),box-shadow .5s ease}
 .desk-stage .pin-card.lift{transform:rotate(var(--lr,6deg)) translateY(-16px) scale(1.14);z-index:30;
   box-shadow:0 2px 5px rgba(6,1,3,.7),0 16px 28px rgba(6,1,3,.6),0 32px 46px rgba(6,1,3,.42)}
-.desk-stage .pin-card img{aspect-ratio:1/1.14}
+.desk-stage .pin-card img{aspect-ratio:3/4}
 .desk-stage .pin-card figcaption{font-size:8px;bottom:4px}
 
 /* ===== letter: paper out of the envelope ===== */
@@ -404,7 +404,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
 /* ===== character ===== */
 .song{position:relative}
-.char{display:block;position:absolute;left:-18px;top:60%;width:116px;z-index:6;pointer-events:auto;cursor:pointer;
+.char{display:block;position:absolute;left:-6px;top:60%;width:112px;z-index:6;pointer-events:auto;cursor:pointer;
   transform:translate(-165%,26px);opacity:0;;
   transition:transform 1.05s cubic-bezier(.2,.85,.24,1),opacity .7s ease}
 .char img{display:block;width:100%;height:auto;clip-path:inset(0 0 62% 0);filter:saturate(.94) contrast(.97) drop-shadow(0 3px 6px rgba(20,6,12,.4))}
