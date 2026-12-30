@@ -592,9 +592,17 @@ margin:8px auto 0 !important;left:auto !important;right:auto !important;transfor
 .pdisc{width:96px !important;height:96px !important}
 .ptimes{width:100% !important;box-sizing:border-box !important;padding-right:2px !important}
 .pdisc .art b{font-size:9.5px !important}
-.char.top-mode{top:-16px !important}
+.char.top-mode{top:-16px !important;left:calc(50% - 193px) !important}
 /* v20: the songs heading clears the character's chin */
 #songSec h2{margin-top:62px !important}
+/* v22: a generous slow stream of hearts on the end page */
+.hf-p{position:absolute;bottom:-30px;pointer-events:none;will-change:transform,opacity;
+color:#D28B96;text-shadow:0 0 10px rgba(210,139,150,.35);animation:hfUp linear forwards}
+@keyframes hfUp{
+0%{transform:translate3d(0,0,0) scale(.55) rotate(0deg);opacity:0}
+8%{opacity:.85}
+55%{opacity:.7}
+100%{transform:translate3d(var(--dx),calc(-1 * (100vh + 60px)),0) scale(1.05) rotate(var(--rot));opacity:0}}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -1094,7 +1102,7 @@ var songsSecEl=document.getElementById('songSec');
 if('IntersectionObserver' in window && songsSecEl){
 new IntersectionObserver(function(es){ es.forEach(function(e){
 if(e.isIntersecting){ if(!isPlaying) sideIn(); } else { sideOut(); }
-}); },{threshold:.28}).observe(songsSecEl);
+}); },{threshold:.55}).observe(songsSecEl);
 } else { sideIn(); }
 charEl.addEventListener('click',function(e){
 e.stopPropagation();
@@ -1107,7 +1115,7 @@ if(charEnd){
 var finSec=document.getElementById('finale'), lastGone=null;
 function syncChars(){
 var r=finSec.getBoundingClientRect(), ih=window.innerHeight;
-var gone=(r.top < ih*0.18) && (r.bottom > ih*0.6);
+var gone=(r.top < ih*0.55) && (r.bottom > ih*0.3);
 if(gone===lastGone) return;
 lastGone=gone;
 if(gone){
@@ -1136,6 +1144,31 @@ au.addEventListener('pause',function(){ var sc=document.getElementById('songSec'
 au.addEventListener('pause',function(){ var tok=playToken; setTimeout(function(){ if(!isPlaying && tok===playToken) sideIn(); },520); });
 }
 }
+})();
+</script>
+<script>
+(function(){
+var field=document.getElementById('hearts'), ce=document.getElementById('charEnd'), bl=document.getElementById('bigLove');
+if(!field) return;
+function burst(n){
+n=n||30;
+for(var i=0;i<n;i++){
+var sp=document.createElement('span'); sp.className='hf-p';
+sp.textContent='\u2665';
+var size=11+Math.random()*20;
+sp.style.fontSize=size.toFixed(1)+'px';
+sp.style.left=(3+Math.random()*92).toFixed(1)+'%';
+sp.style.setProperty('--dx',((Math.random()-0.5)*70).toFixed(0)+'px');
+sp.style.setProperty('--rot',((Math.random()-0.5)*40).toFixed(0)+'deg');
+sp.style.animationDuration=(4.6+Math.random()*3.4).toFixed(2)+'s';
+sp.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';
+sp.style.color=(i%3===0)?'#F1DDE0':(i%3===1?'#D28B96':'#A64C61');
+field.appendChild(sp);
+sp.addEventListener('animationend',function(){ if(this.parentNode) this.parentNode.removeChild(this); });
+}
+}
+if(ce) ce.addEventListener('click',function(){ burst(34); });
+if(bl) bl.addEventListener('click',function(){ burst(34); if(ce) ce.click(); });
 })();
 </script>
 </body>
