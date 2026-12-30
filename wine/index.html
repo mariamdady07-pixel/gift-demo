@@ -567,7 +567,7 @@ background:url(../assets/torn.png) repeat-x left top/300px auto;opacity:.5;
 -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
 mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 /* v15: a separate head-and-shoulder asset (no torso, nothing to clip) */
-.char{left:-64px !important;right:auto !important;top:29% !important;width:112px !important;z-index:45 !important;
+.char{left:var(--cx,-56px) !important;right:auto !important;top:var(--cy,29%) !important;width:112px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
 .char.on{transform:rotate(-16deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
 .char.off{transform:translateX(-118%) rotate(-16deg) !important;opacity:0 !important}
@@ -986,6 +986,21 @@ pbarSync();
 }
 /* character choreography: walk in from the side, knock, point, then hide behind the playing record */
 var charEl=document.getElementById('char'), bub=document.getElementById('charBub');
+function placeChar(){
+if(!charEl) return;
+var sec=document.getElementById('songSec'), deck=document.querySelector('.track .deck');
+if(!sec||!deck) return;
+var s=sec.getBoundingClientRect(), d=deck.getBoundingClientRect();
+if(!d.width) return;
+var w=112, h=Math.round(w*233/300);
+charEl.style.setProperty('--cx',Math.round(d.left-s.left-d.width/2-w/2+30)+'px');
+charEl.style.setProperty('--cy',Math.round(d.top-s.top-h-12)+'px');
+}
+placeChar();
+addEventListener('resize',function(){ placeChar(); },{passive:true});
+addEventListener('orientationchange',function(){ setTimeout(placeChar,260); },{passive:true});
+setTimeout(placeChar,500); setTimeout(placeChar,1500);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ placeChar(); });
 /* anchor the peeking head to the first record: 58px band, its bottom 16px behind the disc rim */
 function placeChar(){
 if(!charEl) return;
@@ -1061,7 +1076,9 @@ hideBub();
 charEl.classList.add('off');
 }
 /* stage 2: a song is playing, so the same character rises from the top edge */
+var playToken=0;
 function topIn(){
+playToken++;
 if(!charEl) return;
 /* hard reset so every song produces exactly the same entrance as the first one */
 charEl.style.animation='none';
@@ -1124,7 +1141,7 @@ charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add
 au.addEventListener('play',function(){ sideOut(); topIn(); var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); });
 au.addEventListener('pause',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.remove('has-play'); });
 /* pause: he goes back to peeking from behind the record instead of vanishing */
-au.addEventListener('pause',function(){ setTimeout(function(){ if(!isPlaying) sideIn(); },520); });
+au.addEventListener('pause',function(){ var tok=playToken; setTimeout(function(){ if(!isPlaying && tok===playToken) sideIn(); },520); });
 }
 }
 })();
