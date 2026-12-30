@@ -518,6 +518,15 @@ font-family:'EB Garamond',serif !important;white-space:normal !important;text-al
 .char-bub.on{transform:translate(0,0) scale(1) !important}
 .char.top-mode{left:calc(50% - 60px) !important;right:auto !important;top:0 !important;width:120px !important}
 .char.top-mode img{clip-path:inset(0 0 26% 0) !important;transform:none !important}
+/* v10: he peeks out from behind the vinyl — head + neck over the disc rim */
+.char.top-mode{display:none !important}
+.pwrap{isolation:isolate}
+.pdisc{position:relative;z-index:3 !important}
+.pchar{position:absolute;left:50%;bottom:62%;width:88px;margin-left:-44px;z-index:2;
+opacity:0;transform:translateY(16px) rotate(-5deg);transition:opacity .45s ease,transform .7s cubic-bezier(.22,.9,.24,1);pointer-events:none}
+.pbar.on .pchar{opacity:1;transform:translateY(0) rotate(-5deg)}
+.pchar img{display:block;width:100%;height:auto;clip-path:inset(0 0 46% 0);
+filter:saturate(.95) contrast(.98) drop-shadow(0 4px 8px rgba(20,6,12,.5))}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -623,6 +632,7 @@ font-family:'EB Garamond',serif !important;white-space:normal !important;text-al
 <div class="pbar" id="pbar">
 <div class="pwrap">
 <span class="pdisc" id="pdisc" aria-hidden="true"><span class="art"></span></span>
+<span class="pchar" aria-hidden="true"><img src="../assets/char-sm.webp" alt=""></span>
 <span class="arm" aria-hidden="true"></span>
 </div>
 <div class="pmain">
