@@ -804,6 +804,17 @@ o.start(t); o.stop(t+0.16);
 }
 }catch(e){}
 }
+function speak(txt,lang){
+try{
+if(!('speechSynthesis' in window)) return;
+var u=new SpeechSynthesisUtterance(txt);
+u.lang=lang||'en-US'; u.rate=.9; u.pitch=1.08; u.volume=1;
+var vs=(speechSynthesis.getVoices()||[]).filter(function(v){ return (v.lang||'').toLowerCase().indexOf((lang||'en').slice(0,2).toLowerCase())===0; });
+if(vs.length) u.voice=vs[0];
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
+}catch(e){}
+}
 function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
 function hideBub(){ if(bub) bub.classList.remove('on'); }
 /* stage 1: peeks in from the SIDE of the songs screen, head only, knocks */
@@ -850,7 +861,7 @@ window.addEventListener('resize',checkChar,{passive:true});
 checkChar();
 charEl.addEventListener('click',function(e){
 e.stopPropagation();
-showBub('شغلي الأغاني'); knockSound();
+showBub('شغلي الأغاني'); knockSound(); speak('شغلي الأغاني','ar-EG');
 setTimeout(sideOut,1600);
 });
 var charEnd=document.getElementById('charEnd'), charSign=document.getElementById('charSign');
@@ -878,7 +889,7 @@ if('IntersectionObserver' in window){
 new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
 }
 syncChars();
-charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.toggle('on'); knockSound(); });
+charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); knockSound(); speak('love you','en-US'); });
 }
 au.addEventListener('play',function(){ sideOut(); topIn(); });
 au.addEventListener('pause',function(){ setTimeout(function(){ if(!isPlaying) topOut(); },500); });
