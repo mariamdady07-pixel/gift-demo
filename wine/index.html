@@ -475,6 +475,37 @@ box-shadow:0 12px 30px rgba(6,1,3,.45);opacity:1;pointer-events:auto;z-index:25}
 .carousel.has-play .track:first-child .deck{transform:scale(1.06)}
 .song.has-play h2,.song.has-play .cap{opacity:0 !important;transition:opacity .45s ease}
 .song h2,.song .cap{transition:opacity .45s ease}
+/* v8: vinyl player — big disc left, name / heart / line / times / controls right */
+.pbar{gap:14px !important;padding:16px 16px 14px !important;align-items:center !important;border-radius:20px !important;background:rgba(29,16,21,.55) !important}
+.pwrap{position:relative;flex:0 0 auto;width:122px;height:122px}
+.pdisc{width:122px !important;height:122px !important;border-radius:50% !important;position:relative;display:block;flex:none !important;
+background:repeating-radial-gradient(circle at 50% 50%, rgba(241,221,224,.065) 0 1px, rgba(0,0,0,0) 1px 4px),
+radial-gradient(circle at 50% 50%, #341019 0 38%, #1e0c13 64%, #2a1018 100%) !important;
+box-shadow:0 12px 28px rgba(6,1,3,.6), inset 0 0 0 1px rgba(241,221,224,.12) !important;
+animation:spin 5.5s linear infinite !important}
+.pdisc:before{content:"";position:absolute;inset:0;border-radius:50%;
+background:conic-gradient(from 20deg, rgba(255,255,255,.09), rgba(255,255,255,0) 30%, rgba(255,255,255,.06) 55%, rgba(255,255,255,0) 80%, rgba(255,255,255,.09))}
+.pdisc:after{display:none !important}
+.pdisc .art{position:absolute;left:50%;top:50%;width:54%;height:54%;margin:-27% 0 0 -27%;border-radius:50%;overflow:hidden;
+background:#421B29 url(../assets/char-sm.webp) center 16%/cover;
+box-shadow:0 0 0 2px rgba(241,221,224,.18), 0 6px 14px rgba(0,0,0,.55)}
+.pdisc .art:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#1D1015;box-shadow:0 0 0 1px rgba(241,221,224,.4)}
+.arm{position:absolute;right:0;top:-14px;width:3px;height:72%;border-radius:3px;transform:rotate(19deg);transform-origin:50% 0;
+background:linear-gradient(180deg,rgba(241,221,224,.92),rgba(241,221,224,.28));box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none}
+.arm:before{content:"";position:absolute;left:-5px;top:-9px;width:13px;height:13px;border-radius:50%;background:#F1DDE0;opacity:.9}
+.arm:after{content:"";position:absolute;left:-5px;bottom:-11px;width:13px;height:17px;border-radius:3px;background:#F1DDE0;opacity:.9}
+.pmain{gap:7px !important;align-items:flex-start !important}
+.pmain .ptitle{margin:0 !important;font-size:15px !important;line-height:1.2 !important;color:#F1DDE0 !important;
+font-family:'EB Garamond',serif !important;white-space:normal !important;text-align:left;letter-spacing:0}
+.pheart{background:none;border:0;padding:0;margin:0;width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.8;-webkit-tap-highlight-color:transparent}
+.pheart svg{width:21px;height:21px;fill:none;stroke:#F1DDE0;stroke-width:1.5;transition:fill .25s,stroke .25s,transform .2s}
+.pheart.on svg{fill:#D28B96;stroke:#D28B96;transform:scale(1.06)}
+.ptimes{display:flex;justify-content:space-between;width:100%;font-size:10px;letter-spacing:.08em;color:rgba(241,221,224,.62);font-variant-numeric:tabular-nums}
+.ptime{display:none !important}
+.pline{width:100% !important}
+.prow{justify-content:flex-start !important;gap:20px !important;margin-top:6px !important}
+.prow .pbtn{width:44px !important;height:44px !important}
+.prow .pstep{width:32px !important;height:32px !important;font-size:22px !important}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -578,16 +609,20 @@ box-shadow:0 12px 30px rgba(6,1,3,.45);opacity:1;pointer-events:auto;z-index:25}
 </div>
 </div>
 <div class="pbar" id="pbar">
-<span class="pdisc" id="pdisc" aria-hidden="true"></span>
+<div class="pwrap">
+<span class="pdisc" id="pdisc" aria-hidden="true"><span class="art"></span></span>
+<span class="arm" aria-hidden="true"></span>
+</div>
 <div class="pmain">
-<div class="ptop"><p class="ptitle" id="ptitle">Clair de Lune</p><span class="ptime" id="ptime">0:00 / 0:36</span></div>
+<p class="ptitle" id="ptitle">Clair de Lune</p>
+<span class="ptime" id="ptime" aria-hidden="true">0:00 / 0:36</span>
+<button class="pheart" id="pheart" aria-label="favourite"><svg viewBox="0 0 24 24"><path d="M12 20.5S4 15 4 9.6A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.6c0 5.4-8 10.9-8 10.9z"/></svg></button>
 <div class="pline" id="pline"><i id="pfill"></i></div>
+<div class="ptimes"><span id="pcur">0:00</span><span id="ptot">0:36</span></div>
 <div class="prow">
 <button class="pstep" id="prev" aria-label="Previous">&#8249;</button>
 <button class="pbtn" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
 <button class="pstep" id="next" aria-label="Next">&#8250;</button>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -829,6 +864,9 @@ if(ptitle) ptitle.textContent = nm ? nm.textContent : '';
 var d=au.duration, c=au.currentTime;
 if(pfill) pfill.style.width = (d ? Math.min(100,(c/d)*100) : 0)+'%';
 if(ptime) ptime.textContent = fmt(c)+' / '+fmt(d);
+var pcur=document.getElementById('pcur'), ptot=document.getElementById('ptot');
+if(pcur) pcur.textContent = fmt(c);
+if(ptot) ptot.textContent = fmt(d);
 }
 function syncBar(){ if(pbar) pbar.classList.toggle('on', inSongs); }
 if(pbar){
@@ -848,6 +886,8 @@ if(tracks[n]) carousel.scrollTo({left:tracks[n].offsetLeft-(carousel.clientWidth
 select(n,true);
 pbarSync();
 }
+var heartB=document.getElementById('pheart');
+if(heartB) heartB.addEventListener('click',function(e){ e.stopPropagation(); heartB.classList.toggle('on'); });
 var prevB=document.getElementById('prev'), nextB=document.getElementById('next');
 if(prevB) prevB.addEventListener('click',function(){ step(-1); });
 if(nextB) nextB.addEventListener('click',function(){ step(1); });
