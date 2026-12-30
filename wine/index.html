@@ -578,17 +578,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
     <figure class="pv-card"><img id="photoViewImg" alt="" decoding="async"><figcaption id="photoViewCap"></figcaption></figure>
   </div>
 </main>
-<div class="lb" id="lb"><img alt=""></div>
 </div>
 
 <script>
 (function(){
-  var lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
-  document.querySelectorAll('.pin-card').forEach(function(c){
-    c.addEventListener('click',function(){ lbImg.src=c.querySelector('img').src; lb.classList.add('on'); });
-  });
-  lb.addEventListener('click',function(){ lb.classList.remove('on'); });
-
   var scrim=document.getElementById('scrim'), lastT=-1, ticking=false;
   function paint(){
     var max=document.documentElement.scrollHeight-innerHeight;
@@ -604,10 +597,23 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
   var hintEl=document.querySelector('.tap-hint span');
   var CLOSED='../assets/img/env-photo-closed.webp', OPEN='../assets/img/env-photo-open.webp';
   function setPhoto(isOpen){ hero.style.backgroundImage = 'url("' + (isOpen?OPEN:CLOSED) + '")'; }
+  function waxCrack(){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+      var a=new C(), n=Math.floor(a.sampleRate*0.18), buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0);
+      for(var i=0;i<n;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2); }
+      var src=a.createBufferSource(); src.buffer=buf;
+      var f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1700; f.Q.value=1.1;
+      var g=a.createGain(); g.gain.value=0.55;
+      src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+      setTimeout(function(){ try{a.close();}catch(e){} },700);
+    }catch(e){}
+  }
   function openEnv(){
     if(!opened){ opened=true; hero.classList.add('open'); setTimeout(function(){hero.classList.add('opened')},120); }
     else { hero.classList.toggle('opened'); }
     setPhoto(hero.classList.contains('opened'));
+    if(!hero.dataset.cracked){ hero.dataset.cracked='1'; waxCrack(); }
     if(navigator.vibrate)navigator.vibrate(8);
   }
   hero.style.backgroundImage='url("'+CLOSED+'")';
