@@ -615,6 +615,10 @@ letter-spacing:.14em !important;padding:17px 30px !important;border-radius:999px
 box-shadow:0 14px 30px rgba(6,1,3,.55),inset 0 1px 0 rgba(241,221,224,.28) !important;
 text-shadow:0 1px 2px rgba(0,0,0,.35)}
 #finale .love-too .ht{color:#F1DDE0 !important;font-size:15px !important}
+/* v27: visible close control on the photo lightbox */
+.pv-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(241,221,224,.45);
+background:rgba(29,16,21,.72);color:#F1DDE0;font-size:22px;line-height:1;display:grid;place-items:center;z-index:2;
+box-shadow:0 6px 16px rgba(0,0,0,.5);cursor:pointer}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -750,6 +754,7 @@ text-shadow:0 1px 2px rgba(0,0,0,.35)}
 </section>
 <footer>made by hand &middot; for you only</footer>
 <div class="photo-view" id="photoView" aria-hidden="true">
+<button class="pv-x" id="pvX" aria-label="close">&times;</button>
 <figure class="pv-card"><img id="photoViewImg" alt="" decoding="async"><figcaption id="photoViewCap"></figcaption></figure>
 </div>
 </main>
@@ -953,7 +958,7 @@ if(k!==cur){ carousel.scrollTo({left:t.offsetLeft-(carousel.clientWidth-t.offset
 select(k,true);
 }); });
 au.addEventListener('play',function(){ playedOnce=true; isPlaying=true; setIcon(true); if(carousel)carousel.classList.add('has-play'); tracks[cur].classList.add('playing'); });
-au.addEventListener('pause',function(){ isPlaying=false; setIcon(false); if(carousel)carousel.classList.remove('has-play'); tracks.forEach(function(t){t.classList.remove('playing')}); });
+au.addEventListener('pause',function(){ isPlaying=false; setIcon(false); tracks.forEach(function(t,k){ t.classList.toggle('playing', k===cur); }); });
 au.addEventListener('ended',function(){ isPlaying=false; setIcon(false); if(carousel)carousel.classList.remove('has-play'); tracks.forEach(function(t){t.classList.remove('playing')}); });
 playBtn.addEventListener('click',function(){
 if(isPlaying){ au.pause(); return; }
@@ -1031,6 +1036,9 @@ setTimeout(placeChar,500); setTimeout(placeChar,1500);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ placeChar(); });
 /* anchor the peeking head to the first record: 58px band, its bottom 16px behind the disc rim */
 var actx=null;
+function unlockAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state!=='running') actx.resume(); var b=actx.createBuffer(1,1,22050), sc=actx.createBufferSource(); sc.buffer=b; sc.connect(actx.destination); sc.start(0); }catch(e){} }
+document.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
+document.addEventListener('touchstart',unlockAudio,{once:true,passive:true});
 function knockSound(){
 try{
 actx=actx||new (window.AudioContext||window.webkitAudioContext)();
@@ -1044,7 +1052,7 @@ o.type='triangle'; o.frequency.setValueAtTime(210,t);
 o.frequency.exponentialRampToValueAtTime(95,t+0.10);
 f.type='lowpass'; f.frequency.value=1400;
 g.gain.setValueAtTime(0.0001,t);
-g.gain.exponentialRampToValueAtTime(0.30,t+0.008);
+g.gain.exponentialRampToValueAtTime(0.45,t+0.008);
 g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
 o.connect(f); f.connect(g); g.connect(actx.destination);
 o.start(t); o.stop(t+0.16);
@@ -1114,13 +1122,13 @@ if(charEl){
 var songsSecEl=document.getElementById('songSec');
 if('IntersectionObserver' in window && songsSecEl){
 new IntersectionObserver(function(es){ es.forEach(function(e){
-if(e.isIntersecting){ if(!isPlaying) sideIn(); } else { sideOut(); }
+if(e.isIntersecting){ var rr=songsSecEl.getBoundingClientRect(); if(rr.top < innerHeight*0.34 && !isPlaying) sideIn(); } else { sideOut(); }
 }); },{threshold:.55}).observe(songsSecEl);
 } else { sideIn(); }
 charEl.addEventListener('click',function(e){
 e.stopPropagation();
 showBub('شغلي الأغاني'); knockSound(); playVoice(voiceSongs);
-setTimeout(function(){ if(!isPlaying) sideOut(); },1600);
+setTimeout(function(){ if(!isPlaying){ sideOut(); setTimeout(function(){ if(!isPlaying) sideIn(); },700); } },1800);
 });
 var charEnd=document.getElementById('charEnd'), charSign=document.getElementById('charSign');
 if(charEnd){
@@ -1152,7 +1160,7 @@ syncChars();
 charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); knockSound(); playVoice(voiceLove); });
 }
 au.addEventListener('play',function(){ sideOut(); topIn(); var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); });
-au.addEventListener('pause',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.remove('has-play'); });
+au.addEventListener('pause',function(){});
 /* pause: he goes back to peeking from behind the record instead of vanishing */
 au.addEventListener('pause',function(){ var tok=playToken; setTimeout(function(){ if(!isPlaying && tok===playToken) sideIn(); },520); });
 }
