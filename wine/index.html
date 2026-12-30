@@ -56,6 +56,8 @@ main{position:relative;z-index:3}
   padding:clamp(34px,9vh,70px) 30px 34px;text-align:center;
   background-image:var(--env-photo-closed);background-size:cover;background-position:50% 42%;background-repeat:no-repeat;
   transition:background-image .2s linear}
+.hero-scrim{position:absolute;left:0;right:0;top:0;height:46%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(252,246,240,.82) 0%,rgba(252,246,240,.5) 46%,rgba(252,246,240,0) 100%)}
 .seal-h{position:absolute;z-index:2;pointer-events:none;opacity:0;background-repeat:no-repeat}
 .seal-h.l{clip-path:polygon(0 0,54% 0,46% 100%,0 100%)}
 .seal-h.r{clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%)}
@@ -128,7 +130,7 @@ main{position:relative;z-index:3}
 .sec h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(28px,8.4vw,36px);margin:0 0 4px;
   color:var(--ink-strong);text-shadow:0 0 22px var(--glow)}
 .sec .cap{font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:var(--hint);margin:0 0 28px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 
 /* gallery */
@@ -263,7 +265,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .collage .pin-card figcaption{font-size:12px;bottom:9px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ===== photos: tall polaroids in a vertical column ===== */
-.spill{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 22px 8px;margin:6px -22px 0;
+.spill{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 16px 8px;margin:6px 0 0;
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
 .spill::-webkit-scrollbar{display:none}
 .spill .pin-card{position:relative;display:block;flex:0 0 40%;width:40%;margin:0;padding:9px 9px 34px;scroll-snap-align:center;
@@ -282,6 +284,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .spill .pin-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .spill .pin-card figcaption{position:absolute;left:0;right:0;bottom:8px;font-size:10px;letter-spacing:.02em;
   font-style:italic;color:#5b4238;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+#photos{overflow:hidden}
 .spill-hint{margin:8px 0 0;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#F2DEE0;opacity:1}
 .spill-hint b{font-weight:400;opacity:1}
 .spill{user-select:none;-webkit-user-select:none}
@@ -359,7 +362,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .paper .fold{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper-line);opacity:.55;
   transition:opacity .8s ease}
 .paper .txt{font-family:'EB Garamond',Georgia,serif;font-size:16.5px;line-height:1.78;font-style:italic;
-  opacity:0;transform:translateY(8px);transition:opacity 1.1s ease .35s,transform 1.1s ease .35s}
+  opacity:0;transform:none;transition:opacity .28s ease}
 .paper .txt p{margin:0 0 12px}
 .paper .sig{font-style:normal;font-family:'Great Vibes',cursive;font-size:25px;color:var(--sig);margin-top:4px}
 .letter-stage.open .paper .txt{opacity:1;transform:none}
@@ -404,27 +407,26 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
 /* ===== character ===== */
 .song{position:relative}
-.char{display:block;position:absolute;left:-6px;top:60%;width:112px;z-index:6;pointer-events:auto;cursor:pointer;
+.char{display:block;position:absolute;left:calc(50% - 56px);top:-10px;width:112px;height:66px;z-index:6;pointer-events:auto;cursor:pointer;
   transform:translate(-165%,26px);opacity:0;;
   transition:transform 1.05s cubic-bezier(.2,.85,.24,1),opacity .7s ease}
-.char img{display:block;width:100%;height:auto;clip-path:inset(0 0 62% 0);filter:saturate(.94) contrast(.97) drop-shadow(0 3px 6px rgba(20,6,12,.4))}
-.song .char-in{transform:translate(0,0);opacity:1;animation:walkIn 1.15s cubic-bezier(.22,.9,.24,1)}
+.char img{display:block;width:100%;height:auto;clip-path:inset(0 0 56% 0);filter:saturate(.94) contrast(.97) drop-shadow(0 3px 6px rgba(20,6,12,.4))}
+.song .char-in{transform:none;opacity:1;animation:walkIn 1.05s cubic-bezier(.22,.9,.24,1)}
 @keyframes walkIn{
-  0%{transform:translate(-120%,22px) rotate(-3deg);opacity:0}
-  35%{transform:translate(-46%,9px) rotate(2deg);opacity:1}
-  55%{transform:translate(-14%,-4px) rotate(-2deg)}
-  75%{transform:translate(-4%,3px) rotate(1deg)}
-  100%{transform:translate(0,0) rotate(0)}
+  0%{transform:translateY(-190%);opacity:0}
+  55%{transform:translateY(10%);opacity:1}
+  78%{transform:translateY(-4%)}
+  100%{transform:translateY(0)}
 }
 .song .char-knock{animation:knock .5s ease 2}
-@keyframes knock{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(4%,0) rotate(-4deg)}70%{transform:translate(-4%,0) rotate(3deg)}}
-.song .char-point{transform:translate(0,-4px) rotate(-7deg)}
+@keyframes knock{0%,100%{transform:translateY(0)}35%{transform:translateY(9%)}70%{transform:translateY(1%)}}
+.song .char-point{transform:translateY(5%)}
 .song .char-peek{transform:translate(calc(-50% + var(--peekX,0px)),var(--peek,0px));z-index:0;opacity:1}
 .song .char-hop{animation:charHop .85s ease}
-@keyframes charHop{0%,100%{transform:translate(0,0) rotate(0)}34%{transform:translate(6%,-12px) rotate(-4deg)}68%{transform:translate(2%,-3px) rotate(2deg)}}
+@keyframes charHop{0%,100%{transform:translateY(0)}40%{transform:translateY(16%)}70%{transform:translateY(-3%)}}
 .char-peek img{clip-path:inset(0 0 63% 0)}
-.char-hide{opacity:0 !important;transform:translate(-6%,14px) scale(.92) !important;transition:opacity .5s ease,transform .5s ease !important}
-.char-bub{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,6px) scale(.9);opacity:0;
+.char-hide{opacity:0 !important;transform:translateY(-160%) !important;transition:opacity .5s ease,transform .5s ease !important}
+.char-bub{position:absolute;left:50%;top:calc(100% + 6px);bottom:auto;transform:translate(-50%,-6px) scale(.9);opacity:0;
   background:rgba(255,246,235,.96);color:#5A0F22;border-radius:13px;padding:7px 12px 8px;
   font-size:12.5px;letter-spacing:.01em;white-space:nowrap;box-shadow:0 6px 16px rgba(30,8,14,.45);
   transition:opacity .4s ease,transform .4s ease;pointer-events:none}
@@ -476,6 +478,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
   <main>
     <section class="hero" id="hero">
+      <div class="hero-scrim"></div>
       <div class="seal-h l" id="sealL"></div>
       <div class="seal-h r" id="sealR"></div>
       <p class="eyebrow">made by hand</p>
@@ -493,7 +496,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
         </div>
       </div>
 
-      <p class="env-hint" id="envHint">tap the envelope</p>
+      <p class="env-hint" id="envHint">tap the envelope &middot; swipe up</p>
       <div class="scroll-cue">Scroll</div>
     </section>
 
@@ -588,8 +591,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 <script>
 (function(){
   var scrim=document.getElementById('scrim'), lastT=-1, ticking=false;
+  var docH=0, docHAt=0;
   function paint(){
-    var max=document.documentElement.scrollHeight-innerHeight;
+    if(Date.now()-docHAt>1500){ docH=document.documentElement.scrollHeight; docHAt=Date.now(); }
+    var max=docH-innerHeight;
     var t=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
     if(Math.abs(t-lastT)>0.01){ lastT=t; scrim.style.opacity=(t*0.55).toFixed(3); }
     ticking=false;
@@ -668,7 +673,7 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
     letterStage.classList.add('open'); if(navigator.vibrate)navigator.vibrate(8); }
   if(letterStage){
     letterStage.addEventListener('click',openLetter);
-    new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ setTimeout(openLetter,260); } })},{threshold:.55}).observe(letterStage);
+    new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) openLetter(); })},{threshold:.2}).observe(letterStage);
   }
 
   var pv=document.getElementById('photoView'), pvImg=document.getElementById('photoViewImg'), pvCap=document.getElementById('photoViewCap');
