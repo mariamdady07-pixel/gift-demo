@@ -353,9 +353,9 @@ transition:opacity .5s ease}
 .letter-stage.open ~ .letter-hint{opacity:0}
 /* ===== songs: 3-track swipe carousel ===== */
 .song{text-align:center;padding-bottom:28px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.carousel{display:flex;justify-content:center;align-items:flex-start;gap:34px;padding:6px 16px 2px;margin:22px 0 0}
-.track{flex:0 0 auto;display:grid;place-items:center;padding:0;width:96px}
-.track .deck{position:relative;width:96px;height:96px;aspect-ratio:1/1;margin:0;cursor:pointer;flex:0 0 auto;transition:transform .6s cubic-bezier(.2,.85,.24,1),opacity .5s ease,filter .5s ease}
+.carousel{display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:8px 14px 2px;margin:22px 0 0}
+.track{flex:0 0 auto;display:grid;place-items:center;padding:0;width:88px}
+.track .deck{position:relative;width:88px;height:88px;aspect-ratio:1/1;margin:0;cursor:pointer;flex:0 0 auto;transition:transform .6s cubic-bezier(.2,.85,.24,1),opacity .5s ease,filter .5s ease}
 .track .disc{animation-play-state:paused}
 .track .label{width:48%;height:48%;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .track .label b{font-size:9px;line-height:1.05;letter-spacing:0;padding:0 3px;max-width:100%;overflow-wrap:anywhere}
@@ -382,7 +382,7 @@ opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.85,.24,
 /* ===== character ===== */
 .song{position:relative}
 /* stage 1: peeks in from the SIDE of the songs screen, head only, knocks */
-.char{display:block;position:absolute;right:-8px;top:42%;width:104px;height:auto;z-index:6;pointer-events:auto;cursor:pointer;
+.char{display:block;position:absolute;right:-38px;top:40%;width:104px;height:auto;z-index:6;pointer-events:auto;cursor:pointer;
 transform:translateX(155%);opacity:0;
 transition:transform .95s cubic-bezier(.2,.85,.24,1),opacity .5s ease}
 .char img{display:block;width:100%;height:auto;clip-path:inset(0 0 54% 0);filter:saturate(.94) contrast(.97) drop-shadow(0 3px 6px rgba(20,6,12,.4))}
@@ -394,7 +394,7 @@ transition:transform .95s cubic-bezier(.2,.85,.24,1),opacity .5s ease}
 .char.top-mode.off{transform:translateY(-195%) !important}
 /* stage 2: when a song plays the same character rises from the TOP edge -
 full head, a little neck and shoulder, body outside the frame */
-.char.top-mode{left:calc(50% - 56px);right:auto;top:0;width:112px;pointer-events:none}
+.char.top-mode{position:fixed;left:calc(50% - 56px);right:auto;top:0;width:112px;pointer-events:none;z-index:35}
 .char.top-mode img{clip-path:inset(0 0 33% 0);filter:saturate(.94) contrast(.97) drop-shadow(0 4px 9px rgba(20,6,12,.45))}
 .char.top-mode.on{animation:topIn 1s cubic-bezier(.22,.9,.24,1)}
 @keyframes topIn{0%{transform:translateY(-195%);opacity:0}58%{transform:translateY(9%);opacity:1}80%{transform:translateY(-3%)}100%{transform:translateY(0)}}
@@ -422,7 +422,7 @@ border-left:5px solid transparent;border-right:5px solid transparent;border-top:
 .track.playing .deck{transform:scale(1.16) translateY(-6px);z-index:5}
 .carousel.has-play .track:not(.playing) .deck{transform:scale(.84);opacity:.52;filter:saturate(.7)}
 .track{transition:margin .55s cubic-bezier(.2,.85,.24,1)}
-.carousel.has-play .track:not(.playing){margin:0 8px}
+.carousel.has-play .track:not(.playing){margin:0 5px}
 .finale{position:relative}
 </style>
 <meta property="og:title" content="a letter for you">
@@ -532,7 +532,7 @@ border-left:5px solid transparent;border-right:5px solid transparent;border-top:
 <div class="pmain"><p class="ptitle" id="ptitle">Clair de Lune</p><div class="pline" id="pline"><i id="pfill"></i></div></div>
 <span class="ptime" id="ptime">0:00 / 0:00</span>
 </div>
-<audio id="au" preload="none"></audio>
+<audio id="au" preload="metadata"></audio>
 <p class="line">these always remind me of you</p>
 </section>
 <section class="finale" id="finale">
@@ -728,7 +728,7 @@ function select(i,playNow){
 cur=i;
 tracks.forEach(function(t,k){ t.classList.toggle('playing', k===i && isPlaying); });
 if(playNow || isPlaying){ au.src=tracks[i].getAttribute('data-src'); au.play().catch(function(){}); }
-else { au.removeAttribute('src'); au.load(); }
+else { au.src=tracks[i].getAttribute('data-src'); au.load(); }
 }
 if(carousel && tracks.length){
 var scTimer=null;
@@ -775,6 +775,7 @@ new IntersectionObserver(function(es){ es.forEach(function(e){ inSongs=e.isInter
 } else { inSongs=true; }
 au.addEventListener('timeupdate',pbarSync);
 au.addEventListener('loadedmetadata',pbarSync);
+au.addEventListener('durationchange',pbarSync);
 au.addEventListener('play',function(){ setTimeout(function(){ syncBar(); pbarSync(); },40); });
 au.addEventListener('pause',syncBar);
 au.addEventListener('ended',syncBar);
