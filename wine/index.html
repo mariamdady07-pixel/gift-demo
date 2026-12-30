@@ -724,7 +724,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
     function placeChar(){
       if(!charEl) return;
       var decks=document.querySelectorAll('#carousel .deck');
-      var i=Math.min(typeof cur==='number'?cur:0,decks.length-1);
+      var trs=document.querySelectorAll('#carousel .track');
+      var playing=document.querySelector('#carousel .track.playing');
+      var i=playing?Array.prototype.indexOf.call(trs,playing):(typeof cur==='number'?cur:0);
+      if(i<0||i>=decks.length) i=0;
       var d=decks[i]; if(!d) return;
       var song=document.querySelector('.song');
       var sr=song.getBoundingClientRect(), dr=d.getBoundingClientRect();
