@@ -528,23 +528,29 @@ opacity:0;transform:translateY(16px) rotate(-5deg);transition:opacity .45s ease,
 .pbar.on .pchar{opacity:1;transform:translateY(0) rotate(-5deg)}
 .pchar img{display:block;width:100%;height:auto;clip-path:inset(0 0 46% 0);
 filter:saturate(.95) contrast(.98) drop-shadow(0 4px 8px rgba(20,6,12,.5))}
-/* v13: he hides BEHIND the first record — only head + a little neck + one shoulder show above the rim,
-the disc paints over the rest, so there is no straight cut line. --cx/--cy are set by placeChar(). */
-.char{left:var(--cx,0px) !important;right:auto !important;top:var(--cy,0px) !important;width:66px !important;z-index:1 !important;
-transform:translateY(26px) scale(.94);opacity:0;transition:opacity .45s ease,transform .6s cubic-bezier(.22,.9,.24,1)}
-.char.on{transform:none !important;opacity:1 !important;animation:none !important}
-.char.off{transform:translateY(26px) !important;opacity:0 !important}
-.char img{clip-path:inset(0 0 calc(100% - 58px) 0) !important;transform:rotate(-5deg) !important;transform-origin:50% 92% !important}
-.char-bub{left:50% !important;right:auto !important;top:auto !important;bottom:calc(100% + 4px) !important;white-space:nowrap;
-transform:translate(-50%,6px) scale(.92) !important}
-.char-bub.on{transform:translate(-50%,0) scale(1) !important}
-.char-bub:after{content:"";position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-4px;
-border:4px solid transparent;border-top-color:#F6E7DC}
+/* v13: side entrance from the LEFT screen edge (head cropped by the edge, tilted, soft fade - no hard cut),
+and head + part of the body from the TOP edge on every song. */
+.char{left:-24px !important;right:auto !important;top:50% !important;width:108px !important;z-index:6 !important;
+transform:translateX(-118%) rotate(-6deg);opacity:0;
+transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
+.char.on{transform:rotate(-6deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
+.char.off{transform:translateX(-118%) rotate(-6deg) !important;opacity:0 !important}
+.char img{clip-path:none !important;transform:none !important;transform-origin:50% 50% !important;
+-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,0) 88%);
+mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,0) 88%)}
+.char-bub{left:calc(100% + 6px) !important;right:auto !important;top:2px !important;bottom:auto !important;white-space:nowrap;
+transform:translate(-8px,0) scale(.92) !important}
+.char-bub.on{transform:translate(0,0) scale(1) !important}
+.char-bub:after{content:"";position:absolute;right:100%;left:auto;top:50%;width:0;height:0;margin-top:-4px;
+border:4px solid transparent;border-right-color:#F6E7DC}
 .char.knock{animation:knockPeek .46s ease 2 !important}
-@keyframes knockPeek{0%,100%{transform:translateY(0)}45%{transform:translateY(-5px)}}
-.char.top-mode{left:calc(50% - 60px) !important;top:0 !important;width:120px !important;z-index:35 !important}
-.char.top-mode img{clip-path:inset(0 0 52% 0) !important;transform:none !important}
-.char.top-mode.on{animation:topIn 1s cubic-bezier(.22,.9,.24,1) !important}
+@keyframes knockPeek{0%,100%{transform:rotate(-6deg) translateX(0)}45%{transform:rotate(-6deg) translateX(7px)}}
+.char.top-mode{left:calc(50% - 60px) !important;right:auto !important;top:0 !important;width:120px !important;z-index:35 !important;
+transform:rotate(0deg) translateY(-40%)}
+.char.top-mode img{clip-path:none !important;transform:none !important;
+-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,0) 100%);
+mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,0) 100%)}
+.char.top-mode.on{transform:rotate(0deg) !important;animation:topIn 1s cubic-bezier(.22,.9,.24,1) !important}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -1013,7 +1019,7 @@ charEl.classList.add('off');
 function topIn(){
 if(!charEl) return;
 charEl.classList.add('top-mode');
-charEl.classList.remove('off','knock');
+charEl.classList.remove('off','knock','on');
 void charEl.offsetWidth;
 charEl.classList.add('on');
 }
