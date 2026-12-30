@@ -528,6 +528,23 @@ opacity:0;transform:translateY(16px) rotate(-5deg);transition:opacity .45s ease,
 .pbar.on .pchar{opacity:1;transform:translateY(0) rotate(-5deg)}
 .pchar img{display:block;width:100%;height:auto;clip-path:inset(0 0 46% 0);
 filter:saturate(.95) contrast(.98) drop-shadow(0 4px 8px rgba(20,6,12,.5))}
+/* v13: he hides BEHIND the first record — only head + a little neck + one shoulder show above the rim,
+the disc paints over the rest, so there is no straight cut line. --cx/--cy are set by placeChar(). */
+.char{left:var(--cx,0px) !important;right:auto !important;top:var(--cy,0px) !important;width:66px !important;z-index:1 !important;
+transform:translateY(26px) scale(.94);opacity:0;transition:opacity .45s ease,transform .6s cubic-bezier(.22,.9,.24,1)}
+.char.on{transform:none !important;opacity:1 !important;animation:none !important}
+.char.off{transform:translateY(26px) !important;opacity:0 !important}
+.char img{clip-path:inset(0 0 calc(100% - 58px) 0) !important;transform:rotate(-5deg) !important;transform-origin:50% 92% !important}
+.char-bub{left:50% !important;right:auto !important;top:auto !important;bottom:calc(100% + 4px) !important;white-space:nowrap;
+transform:translate(-50%,6px) scale(.92) !important}
+.char-bub.on{transform:translate(-50%,0) scale(1) !important}
+.char-bub:after{content:"";position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-4px;
+border:4px solid transparent;border-top-color:#F6E7DC}
+.char.knock{animation:knockPeek .46s ease 2 !important}
+@keyframes knockPeek{0%,100%{transform:translateY(0)}45%{transform:translateY(-5px)}}
+.char.top-mode{left:calc(50% - 60px) !important;top:0 !important;width:120px !important;z-index:35 !important}
+.char.top-mode img{clip-path:inset(0 0 52% 0) !important;transform:none !important}
+.char.top-mode.on{animation:topIn 1s cubic-bezier(.22,.9,.24,1) !important}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -923,6 +940,24 @@ pbarSync();
 }
 /* character choreography: walk in from the side, knock, point, then hide behind the playing record */
 var charEl=document.getElementById('char'), bub=document.getElementById('charBub');
+/* anchor the peeking head to the first record: 58px band, its bottom 16px behind the disc rim */
+function placeChar(){
+if(!charEl) return;
+var sec=document.getElementById('songSec'), deck=document.querySelector('.track .deck');
+if(!sec||!deck) return;
+var s=sec.getBoundingClientRect(), d=deck.getBoundingClientRect();
+if(!d.width) return;
+var w=66;
+var x=d.left-s.left+d.width/2-w/2-4;
+var y=d.top-s.top-42;
+charEl.style.setProperty('--cx',Math.round(x)+'px');
+charEl.style.setProperty('--cy',Math.round(y)+'px');
+}
+placeChar();
+addEventListener('resize',function(){ placeChar(); },{passive:true});
+addEventListener('orientationchange',function(){ setTimeout(placeChar,260); },{passive:true});
+setTimeout(placeChar,400); setTimeout(placeChar,1400);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ placeChar(); });
 var actx=null;
 function knockSound(){
 try{
@@ -962,6 +997,7 @@ function hideBub(){ if(bub) bub.classList.remove('on'); }
 function sideIn(){
 if(!charEl) return;
 charEl.classList.remove('off','knock','top-mode');
+placeChar();
 void charEl.offsetWidth;
 charEl.classList.add('on');
 setTimeout(function(){ if(charEl){ charEl.classList.add('knock'); knockSound(); } },1000);
@@ -1029,7 +1065,8 @@ charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add
 }
 au.addEventListener('play',function(){ sideOut(); topIn(); var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); });
 au.addEventListener('pause',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.remove('has-play'); });
-au.addEventListener('pause',function(){ setTimeout(function(){ if(!isPlaying) topOut(); },500); });
+/* pause: he goes back to peeking from behind the record instead of vanishing */
+au.addEventListener('pause',function(){ setTimeout(function(){ if(!isPlaying) sideIn(); },520); });
 }
 }
 })();
