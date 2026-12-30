@@ -543,6 +543,7 @@ transform:translate(-8px,0) scale(.92) !important}
 .char-bub.on{transform:translate(0,0) scale(1) !important}
 .char-bub:after{content:"";position:absolute;right:100%;left:auto;top:50%;width:0;height:0;margin-top:-4px;
 border:4px solid transparent;border-right-color:#F6E7DC}
+.char:after{content:"";position:absolute;left:0;top:-14px;right:-26px;bottom:-18px}
 .char.knock{animation:knockPeek .46s ease 2 !important}
 @keyframes knockPeek{0%,100%{transform:rotate(-6deg) translateX(0)}45%{transform:rotate(-6deg) translateX(7px)}}
 .char.top-mode{left:calc(50% - 60px) !important;right:auto !important;top:0 !important;width:120px !important;z-index:35 !important;
@@ -995,7 +996,12 @@ el.muted=false; el.volume=1;
 if(el.readyState===0){ try{ el.load(); }catch(e){} }
 if(el.readyState>0){ try{ el.currentTime=0; }catch(e){} }
 var pr=el.play();
-if(pr&&pr.catch) pr.catch(function(){ setTimeout(function(){ try{ el.play().catch(function(){}); }catch(e){} },120); });
+if(pr&&pr.catch) pr.catch(function(){
+setTimeout(function(){ try{ el.play().catch(function(){}); }catch(e){} },120);
+try{
+document.addEventListener('pointerdown',function(){ try{ el.currentTime=0; el.play().catch(function(){}); }catch(e){} },{once:true,passive:true});
+}catch(e){}
+});
 }catch(e){}
 }
 function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
