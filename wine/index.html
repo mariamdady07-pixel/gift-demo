@@ -756,11 +756,17 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
       },delay);
     }
     if(charEl){
-      new IntersectionObserver(function(es){es.forEach(function(e){
-        if(!e.isIntersecting||charEl.dataset.done)return;
-        charEl.dataset.done='1';
-        enterSeq();
-      })},{threshold:.35}).observe(charEl);
+      function checkChar(){
+        if(charEl.dataset.done) return;
+        var r=charEl.getBoundingClientRect();
+        if(r.top < window.innerHeight*0.88 && r.bottom > 40){
+          charEl.dataset.done='1';
+          enterSeq();
+        }
+      }
+      window.addEventListener('scroll',function(){window.requestAnimationFrame(checkChar);},{passive:true});
+      window.addEventListener('resize',checkChar,{passive:true});
+      checkChar();
 
       /* every record tap: walk in again, knock, then peek above THAT record */
       document.querySelectorAll('#carousel .track').forEach(function(tr){
