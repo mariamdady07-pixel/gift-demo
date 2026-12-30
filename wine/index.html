@@ -1048,8 +1048,15 @@ charEl.classList.add('off');
 /* stage 2: a song is playing, so the same character rises from the top edge */
 function topIn(){
 if(!charEl) return;
+/* hard reset so every song produces exactly the same entrance as the first one */
+charEl.style.animation='none';
+charEl.classList.remove('on','off','knock','top-mode');
+charEl.style.transform='';
+charEl.style.opacity='';
+void charEl.offsetWidth;
 charEl.classList.add('top-mode');
-charEl.classList.remove('off','knock','on');
+void charEl.offsetWidth;
+charEl.style.animation='';
 void charEl.offsetWidth;
 charEl.classList.add('on');
 }
