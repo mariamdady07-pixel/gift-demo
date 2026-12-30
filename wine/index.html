@@ -766,14 +766,26 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 
       var charEnd=document.getElementById('charEnd'), charSign=document.getElementById('charSign');
       if(charEnd){
-        new IntersectionObserver(function(es){es.forEach(function(e){
-          if(e.isIntersecting){
+        /* one character on screen at a time: the songs character hides once the songs section
+           has scrolled away, and only then does the finale character knock its way in. */
+        var songSec=document.getElementById('songSec'), lastGone=null;
+        function syncChars(){
+          var r=songSec.getBoundingClientRect();
+          var gone=r.bottom<110;
+          if(gone===lastGone) return;
+          lastGone=gone;
+          if(gone){
             if(charEl) charEl.style.opacity='0';
-            if(!charEnd.dataset.done){ charEnd.dataset.done='1'; charEnd.classList.add('in');
-              setTimeout(function(){charEnd.classList.add('knock');},800);
-              setTimeout(function(){charEnd.classList.remove('knock');},1950); }
-          } else { if(charEl) charEl.style.opacity=''; }
-        })},{threshold:.25}).observe(charEnd);
+            charEnd.classList.add('in');
+            charEnd.classList.add('knock');
+            setTimeout(function(){charEnd.classList.remove('knock');},1300);
+          }else{
+            if(charEl) charEl.style.opacity='';
+            charEnd.classList.remove('in');
+          }
+        }
+        window.addEventListener('scroll',function(){ window.requestAnimationFrame(syncChars); },{passive:true});
+        syncChars();
         charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.toggle('on'); knockSound(); });
       }
 
