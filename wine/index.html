@@ -713,6 +713,8 @@ a grounded finale figure, cleaner overlaps */
 #finale .char-end:after{content:"";position:absolute;left:50%;bottom:-4px;width:72%;height:22px;transform:translateX(-50%);
 border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 0%,rgba(8,2,4,.28) 55%,rgba(8,2,4,0) 78%);z-index:-1}
 .char:not(.top-mode){top:27% !important}
+#finale .char-end,#finale .char-end img{animation:none !important;transition:none !important;transform:none !important}
+#finale .char-end.in{transform:none !important}
 </style>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
@@ -1262,7 +1264,7 @@ if(!c.height||!d.width) return;
 var w=104, h=Math.round(w*420/405);
 /* the head sits on the card's own left edge, its bottom tucked behind that edge */
 charEl.style.setProperty('--tx',Math.round(c.left-s.left-4)+'px');
-charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+7)+'px');
+charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+7+Math.round(h*0.30))+'px');
 }
 addEventListener('resize',function(){ if(charEl&&charEl.classList.contains('top-mode')) placeTop(); },{passive:true});
 function topIn(){
