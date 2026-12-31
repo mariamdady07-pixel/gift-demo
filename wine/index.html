@@ -718,7 +718,7 @@ border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 
 #finale .char-end.in{transform:none !important}
 @keyframes charFade{0%{opacity:0;transform:translateX(-16%)}100%{opacity:1;transform:translateX(0)}}
 .finale .char-end .sign{display:block !important}
-.char.top-mode img{clip-path:none !important;-webkit-mask-image:none !important;mask-image:none !important}
+.char.top-mode img{clip-path:inset(0 0 30% 0) !important;-webkit-mask-image:none !important;mask-image:none !important}
 </style>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
@@ -1268,7 +1268,7 @@ if(!c.height||!d.width) return;
 var w=104, h=Math.round(w*420/405);
 /* the head sits on the card's own left edge, its bottom tucked behind that edge */
 charEl.style.setProperty('--tx',Math.round(c.left-s.left-w*0.061)+'px');
-charEl.style.setProperty('--ty',Math.round(c.top-s.top-h-5)+'px');
+charEl.style.setProperty('--ty',Math.round(c.top-s.top-Math.round(h*0.70))+'px');
 }
 addEventListener('resize',function(){ if(charEl&&charEl.classList.contains('top-mode')) placeTop(); },{passive:true});
 function topIn(){
