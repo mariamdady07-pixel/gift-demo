@@ -1035,7 +1035,7 @@ field.appendChild(s); setTimeout(function(){s.remove()},4600);
 },i*70)})(i);
 }
 /* envelope image: default asset + client upload */
-document.getElementById('bigLove').addEventListener('click',function(){burst(14); pulseBig(); var f=document.getElementById('finale'); if(f) f.classList.add('answered'); loveSound(); });
+document.getElementById('bigLove').addEventListener('click',function(){burst(14); pulseBig(); var f=document.getElementById('finale'); if(f) f.classList.add('answered'); });
 function pulseBig(){ var b=document.querySelector('.finale .big'); if(!b)return; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
 /* songs: swipe carousel + real audio */
 var au=document.getElementById('au'), carousel=document.getElementById('carousel'),
