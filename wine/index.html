@@ -1195,11 +1195,12 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
     },{passive:true});
     tracks.forEach(function(t,k){ t.addEventListener('click',function(){
       if(!t.getAttribute('data-src')) return;
+      var _b=document.getElementById('charBub'); if(_b) _b.classList.remove('on');
       if(k===cur && isPlaying){ au.pause(); return; }
       if(k!==cur){ carousel.scrollTo({left:t.offsetLeft-(carousel.clientWidth-t.offsetWidth)/2,behavior:'smooth'}); }
       select(k,true);
     }); });
-    au.addEventListener('play',function(){ playedOnce=true; isPlaying=true; setIcon(true); if(carousel)carousel.classList.add('has-play'); tracks[cur].classList.add('playing'); });
+    au.addEventListener('play',function(){ var _b=document.getElementById('charBub'); if(_b) _b.classList.remove('on'); playedOnce=true; isPlaying=true; setIcon(true); if(carousel)carousel.classList.add('has-play'); tracks[cur].classList.add('playing'); });
     au.addEventListener('pause',function(){ isPlaying=false; setIcon(false); tracks.forEach(function(t,k){ t.classList.toggle('playing', k===cur); }); });
     au.addEventListener('ended',function(){ isPlaying=false; setIcon(false); if(carousel)carousel.classList.remove('has-play'); tracks.forEach(function(t){t.classList.remove('playing')}); });
     playBtn.addEventListener('click',function(){
@@ -1363,9 +1364,8 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
         });
       }catch(e){}
     }
-    var bubLocked=false;
-    function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); bubLocked=true; } }
-    function hideBub(){ if(bub && !bubLocked) bub.classList.remove('on'); }
+    function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
+    function hideBub(){ if(bub) bub.classList.remove('on'); }
     /* stage 1: peeks in from the SIDE of the songs screen, head only, knocks */
     var peekOn=false, topActive=false;
     function sideIn(){
@@ -1441,8 +1441,6 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
         var sc=document.getElementById('songSec');
         if(!sc||!charEl) return;
         var r=sc.getBoundingClientRect(), ih=window.innerHeight;
-        /* the bubble stays as long as the songs screen is on screen */
-        if((r.top > ih*0.84 || r.bottom < 24) && bubLocked){ bubLocked=false; if(bub) bub.classList.remove('on'); }
         var fin=document.getElementById('finale');
         var fr=fin?fin.getBoundingClientRect():null;
         var finaleNear=fr?(fr.top < ih*0.45 && fr.bottom > ih*0.35):false;
@@ -1456,13 +1454,6 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
       charEl.addEventListener('click',function(e){
         e.stopPropagation();
         showBub('شغلي الأغاني');
-        /* tapping him starts the songs: this used to only show the bubble, so nothing played */
-        try{
-          if(!isPlaying){
-            if(!au.getAttribute('src') && tracks[cur]) au.src=tracks[cur].getAttribute('data-src');
-            au.play().catch(function(){});
-          }
-        }catch(err){}
         setTimeout(function(){ if(!isPlaying && !topActive){ sideOut(); setTimeout(function(){ if(!isPlaying && !topActive) sideIn(); },700); } },1800);
       });
 
