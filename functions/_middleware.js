@@ -14,12 +14,16 @@ const FRESH = "gift_fresh";
    image and the fonts the lock screen itself needs */
 const PUBLIC = [/^\/assets\/og-1200x630\.jpg$/, /^\/assets\/fonts\//];
 
-const ROBOTS = "User-agent: *\nDisallow: /wine/\nDisallow: /preview/\nDisallow: /assets/\n";
+/* the two pages a correct password can land on: the real gift, and the demo */
+const PAGES = ["/wine/", "/demo/"];
+const pageTo = (v) => (PAGES.indexOf(String(v || "")) > -1 ? String(v) : "/wine/");
+
+const ROBOTS = "User-agent: *\nDisallow: /wine/\nDisallow: /demo/\nDisallow: /backup-2026-12-31/\nDisallow: /preview/\nDisallow: /assets/\n";
 /* link-preview crawlers must be able to read the lock page and the preview image,
    or WhatsApp and the rest show a bare link with no card. They still only ever get
    the lock page: the gate is unchanged for them. */
 const PREVIEW_UA = /whatsapp|facebookexternalhit|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|embedly|pinterest|skypeuripreview|redditbot/i;
-const ROBOTS_PREVIEW = "User-agent: *\nAllow: /wine/\nAllow: /assets/\nDisallow: /preview/\n";
+const ROBOTS_PREVIEW = "User-agent: *\nAllow: /wine/\nAllow: /assets/\nDisallow: /demo/\nDisallow: /backup-2026-12-31/\nDisallow: /preview/\n";
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#421B29"/><path d="M32 48S14 37 14 26.5A9.5 9.5 0 0 1 32 21a9.5 9.5 0 0 1 18 5.5C50 37 32 48 32 48z" fill="#E4C48C"/></svg>`;
 
 async function sha256(s) {
@@ -55,7 +59,7 @@ function html(body, preview) {
   return new Response(body, { status: 200, headers });
 }
 
-const LOCK = `<!doctype html>
+const lockPage = (to) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
@@ -112,6 +116,7 @@ button:active{transform:scale(.985)}
   <h1>For you</h1>
   <p class="sub">a gift, just for you</p>
   <form method="POST" action="/_unlock">
+    <input type="hidden" name="to" value="${to}">
     <input type="password" name="p" inputmode="text" autocomplete="current-password" placeholder="password" aria-label="password" autofocus>
     <button type="submit">open</button>
   </form>
@@ -127,20 +132,25 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
+  /* the demo keeps its own landing page, so a password typed there never
+     drops the visitor on the real gift */
+  const here = path.indexOf("/demo") === 0 ? "/demo/" : "/wine/";
   const preview = PREVIEW_UA.test(request.headers.get("user-agent") || "");
 
   /* ---- unlocking ---- */
   if (request.method === "POST" && path === "/_unlock") {
     let given = "";
+    let to = "/wine/";
     try {
       const form = await request.formData();
       given = String(form.get("p") || "").trim();
+      to = pageTo(form.get("to"));
     } catch (e) {
       given = "";
     }
     const ok = given.length > 0 && equal(await sha256(PASS_SALT + given), PASS_HASH);
-    if (!ok) return new Response(null, { status: 303, headers: { Location: "/wine/?wrong=1", ...NO_STORE } });
-    const res = new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } });
+    if (!ok) return new Response(null, { status: 303, headers: { Location: to + "?wrong=1", ...NO_STORE } });
+    const res = new Response(null, { status: 303, headers: { Location: to, ...NO_STORE } });
     res.headers.append(
       "Set-Cookie",
       `${COOKIE}=${encodeURIComponent(await token())}; Path=/; HttpOnly; Secure; SameSite=Lax`
@@ -163,7 +173,7 @@ export async function onRequest(context) {
      the password so the lock page is what they see, and the back button cannot
      bring the unlocked page back because it was replaced, not pushed */
   if (path === "/_lock") {
-    const res = html(LOCK, preview);
+    const res = html(lockPage(pageTo(url.searchParams.get("to"))), preview);
     try {
       res.headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
     } catch (e) {}
@@ -205,7 +215,7 @@ export async function onRequest(context) {
     const res = await next();
     /* nothing at this path: send a reader to the gift rather than a blank 404 */
     if (res.status === 404 && wantsHtml) {
-      return clearFresh(new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } }));
+      return clearFresh(new Response(null, { status: 303, headers: { Location: here, ...NO_STORE } }));
     }
     const out = new Response(res.body, res);
     out.headers.delete("access-control-allow-origin");
@@ -218,7 +228,7 @@ export async function onRequest(context) {
   for (const re of PUBLIC) if (re.test(path)) return next();
 
   if (wantsHtml) {
-    const res = html(LOCK, preview);
+    const res = html(lockPage(here), preview);
     if (fresh) clearFresh(res);
     if (fromOutside && pass) {
       try {
