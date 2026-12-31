@@ -575,6 +575,8 @@ transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease
 filter:drop-shadow(0 6px 12px rgba(12,3,6,.5)) !important}
 .char.top-mode{position:absolute !important;left:calc(50% - 66px) !important;right:auto !important;top:0 !important;width:132px !important;z-index:35 !important}
 .char.top-mode img{clip-path:none !important;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
+/* playing: head and a bit of neck only, no shoulder, no torso */
+.char.top-mode img{clip-path:inset(0 0 30% 0) !important;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
 /* her reference: the head leans in sideways from the left edge, top of head past the edge, face reading into the page */
 .char:not(.top-mode) img{transform:rotate(-88deg) scaleX(-1) !important;transform-origin:50% 50% !important;clip-path:none !important;
 -webkit-mask-image:none !important;mask-image:none !important;width:132px !important;height:auto !important;max-width:none !important}
