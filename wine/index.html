@@ -1183,8 +1183,9 @@ if(!card||!disc||!sec) return;
 var c=card.getBoundingClientRect(), d=disc.getBoundingClientRect(), s=sec.getBoundingClientRect();
 if(!c.height||!d.width) return;
 var w=112, h=Math.round(w*357/329*0.94);
+var vis=Math.round(h*0.70);                       /* the neck is where the crop ends */
 charEl.style.setProperty('--tx',Math.round(d.left-s.left+d.width/2-w/2)+'px');
-charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+2)+'px');
+charEl.style.setProperty('--ty',Math.round(d.top-s.top-vis+10)+'px');
 }
 addEventListener('resize',function(){ if(charEl&&charEl.classList.contains('top-mode')) placeTop(); },{passive:true});
 function topIn(){
