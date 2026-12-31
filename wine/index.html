@@ -770,11 +770,11 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 .pdisc .art b{font-size:12.5px !important;line-height:1.02 !important;padding:0 3px !important}
 #finale .char-end{margin-top:68px !important}
 /* v60: six real photos, laid out as one set of polaroids */
-#photos .collage{display:grid !important;grid-template-columns:1fr 1fr;gap:18px 12px !important;
+#photos .collage{display:grid !important;grid-template-columns:1fr 1fr;gap:20px 10px !important;
   height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;
-  padding:6px 20px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important;align-items:start !important}
+  padding:6px 9px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important;align-items:start !important}
 #photos .collage .pg{position:relative !important;left:auto !important;top:auto !important;right:auto !important;bottom:auto !important;
-  width:100% !important;margin:0 !important;padding:7px 7px 26px !important;transform:rotate(var(--r,0deg)) !important}
+  width:100% !important;margin:0 !important;padding:5px 5px 22px !important;transform:rotate(var(--r,0deg)) !important}
 #photos .collage .pg:nth-child(even){margin-top:16px !important}
 #photos .collage .pg:nth-child(7){grid-column:1 / -1 !important;justify-self:center !important;width:calc(50% - 6px) !important;margin-top:6px !important}
 #photos .collage .pg img{aspect-ratio:3/4 !important;object-fit:cover !important}
@@ -796,9 +796,10 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 .pgrow .pg:nth-child(2){margin-top:10px}
 @media (min-width:700px){.pgrow{max-width:430px;gap:14px}}
 /* v62: a third photos page, same polaroid set, three prints */
-#photos2 .collage{display:grid !important;grid-template-columns:1fr 1fr;gap:18px 12px !important;
+#photos2 .collage{display:grid !important;grid-template-columns:1fr 1fr;gap:20px 10px !important;
   height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;
-  padding:6px 20px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important;align-items:start !important}
+  padding:6px 9px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important;align-items:start !important}
+#photos .collage .pg:last-child:nth-child(odd),#photos2 .collage .pg:last-child:nth-child(odd){grid-column:1 / -1 !important;justify-self:center !important;width:calc(50% - 5px) !important}
 #photos2 .collage .pg{position:relative !important;left:auto !important;top:auto !important;right:auto !important;bottom:auto !important;
   width:100% !important;margin:0 !important;padding:7px 7px 26px !important;transform:rotate(var(--r,0deg)) !important}
 #photos2 .collage .pg:nth-child(even){margin-top:16px !important}
@@ -903,7 +904,6 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
         <figure class="pg" style="--r:-3.4deg"><img src="../assets/img/p4.webp" alt="" decoding="async"></figure>
         <figure class="pg" style="--r:2.6deg"><img class="ar916" src="../assets/img/p5.webp" alt="" decoding="async"></figure>
         <figure class="pg" style="--r:2.2deg"><img src="../assets/img/p6.webp" alt="" decoding="async"></figure>
-        <figure class="pg" style="--r:-2.8deg"><img src="../assets/img/p7.webp" alt="" decoding="async"></figure>
       </div>
       <p class="spill-hint"><b>tap</b> &middot; a photo</p>
     </section>
@@ -915,6 +915,8 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
         <figure class="pg" style="--r:-2.6deg"><img class="ar43" src="../assets/img/p8.webp" alt="" decoding="async"></figure>
         <figure class="pg" style="--r:2.2deg"><img class="ar43" src="../assets/img/p9.webp" alt="" decoding="async"></figure>
         <figure class="pg" style="--r:-1.8deg"><img src="../assets/img/p10.webp" alt="" decoding="async"></figure>
+        <!-- the fourth photo of this page: save her photo as assets/img/p11.webp and delete the word hidden below -->
+        <figure class="pg" hidden style="--r:1.4deg"><img src="../assets/img/p11.webp" alt="" decoding="async"></figure>
       </div>
       <p class="spill-hint"><b>tap</b> &middot; a photo</p>
     </section>
