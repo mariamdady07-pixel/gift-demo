@@ -15,6 +15,11 @@ const MAX_AGE = 60 * 60 * 24 * 30;
 const PUBLIC = [/^\/assets\/og-1200x630\.jpg$/, /^\/assets\/fonts\//];
 
 const ROBOTS = "User-agent: *\nDisallow: /wine/\nDisallow: /preview/\nDisallow: /assets/\n";
+/* link-preview crawlers must be able to read the lock page and the preview image,
+   or WhatsApp and the rest show a bare link with no card. They still only ever get
+   the lock page: the gate is unchanged for them. */
+const PREVIEW_UA = /whatsapp|facebookexternalhit|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|embedly|pinterest|skypeuripreview|redditbot/i;
+const ROBOTS_PREVIEW = "User-agent: *\nAllow: /wine/\nAllow: /assets/\nDisallow: /preview/\n";
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#421B29"/><path d="M32 48S14 37 14 26.5A9.5 9.5 0 0 1 32 21a9.5 9.5 0 0 1 18 5.5C50 37 32 48 32 48z" fill="#E4C48C"/></svg>`;
 
 async function sha256(s) {
@@ -43,8 +48,11 @@ const NO_STORE = {
   vary: "Cookie",
   ...NOINDEX,
 };
-function html(body) {
-  return new Response(body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", ...NO_STORE } });
+function html(body, preview) {
+  const headers = preview
+    ? { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" }
+    : { "content-type": "text/html; charset=utf-8", ...NO_STORE };
+  return new Response(body, { status: 200, headers });
 }
 
 const LOCK = `<!doctype html>
@@ -61,6 +69,8 @@ const LOCK = `<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="For you, from Mariam">
+<meta property="og:image:secure_url" content="https://alittlelove.pages.dev/assets/og-1200x630.jpg">
+<meta property="og:site_name" content="For you, from Mariam">
 <meta property="og:url" content="https://alittlelove.pages.dev/wine/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alittlelove.pages.dev/assets/og-1200x630.jpg">
@@ -117,6 +127,7 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
+  const preview = PREVIEW_UA.test(request.headers.get("user-agent") || "");
 
   /* ---- unlocking ---- */
   if (request.method === "POST" && path === "/_unlock") {
@@ -139,7 +150,7 @@ export async function onRequest(context) {
 
   /* ---- small public files, served for real (never the fallback page) ---- */
   if (path === "/robots.txt") {
-    return new Response(ROBOTS, {
+    return new Response(preview ? ROBOTS_PREVIEW : ROBOTS, {
       status: 200,
       headers: { "content-type": "text/plain; charset=utf-8", ...NO_STORE },
     });
@@ -172,7 +183,7 @@ export async function onRequest(context) {
 
   for (const re of PUBLIC) if (re.test(path)) return next();
 
-  if (wantsHtml) return html(LOCK);
+  if (wantsHtml) return html(LOCK, preview);
 
   return new Response("locked", {
     status: 401,
