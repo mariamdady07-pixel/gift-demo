@@ -163,14 +163,19 @@ export async function onRequest(context) {
 
   /* ---- anything else needs the cookie ---- */
   const pass = cookieOf(request, COOKIE);
-  /* a link tapped from a chat app, a typed address or a bookmark arrives with no
-     referrer: that always asks for the password, even if a cookie is still there */
+  const wantsHtml = path === "/" || path.endsWith("/") || path.endsWith(".html");
+  /* the password is asked for again when the visit starts from outside the site
+     (a link from a chat app, a typed address, a bookmark) and on a page reload.
+     Same-origin clicks between pages and asset requests are untouched. */
   const fromOutside = (() => {
     const site = (request.headers.get("sec-fetch-site") || "").toLowerCase();
-    return site === "none" || site === "cross-site";
+    if (site === "none" || site === "cross-site") return true;
+    if (!wantsHtml) return false;
+    const cc = (request.headers.get("cache-control") || "").toLowerCase();
+    const pragma = (request.headers.get("pragma") || "").toLowerCase();
+    return cc.includes("max-age=0") || cc.includes("no-cache") || pragma.includes("no-cache");
   })();
   const authed = !fromOutside && pass && equal(pass, await token());
-  const wantsHtml = path === "/" || path.endsWith("/") || path.endsWith(".html");
 
   if (authed) {
     const res = await next();
