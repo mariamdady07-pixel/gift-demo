@@ -1266,7 +1266,7 @@ var c=card.getBoundingClientRect(), d=disc.getBoundingClientRect(), s=sec.getBou
 if(!c.height||!d.width) return;
 var w=104, h=Math.round(w*420/405);
 /* the head sits on the card's own left edge, its bottom tucked behind that edge */
-charEl.style.setProperty('--tx',Math.round(c.left-s.left)+'px');
+charEl.style.setProperty('--tx',Math.round(c.left-s.left-w*0.061)+'px');
 charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+20+Math.round(h*0.30))+'px');
 }
 addEventListener('resize',function(){ if(charEl&&charEl.classList.contains('top-mode')) placeTop(); },{passive:true});
