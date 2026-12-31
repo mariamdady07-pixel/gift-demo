@@ -163,7 +163,13 @@ export async function onRequest(context) {
 
   /* ---- anything else needs the cookie ---- */
   const pass = cookieOf(request, COOKIE);
-  const authed = pass && equal(pass, await token());
+  /* a link tapped from a chat app, a typed address or a bookmark arrives with no
+     referrer: that always asks for the password, even if a cookie is still there */
+  const fromOutside = (() => {
+    const site = (request.headers.get("sec-fetch-site") || "").toLowerCase();
+    return site === "none" || site === "cross-site";
+  })();
+  const authed = !fromOutside && pass && equal(pass, await token());
   const wantsHtml = path === "/" || path.endsWith("/") || path.endsWith(".html");
 
   if (authed) {
@@ -182,7 +188,15 @@ export async function onRequest(context) {
 
   for (const re of PUBLIC) if (re.test(path)) return next();
 
-  if (wantsHtml) return html(LOCK, preview);
+  if (wantsHtml) {
+    const res = html(LOCK, preview);
+    if (fromOutside && pass) {
+      try {
+        res.headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+      } catch (e) {}
+    }
+    return res;
+  }
 
   return new Response("locked", {
     status: 401,
