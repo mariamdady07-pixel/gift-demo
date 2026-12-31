@@ -703,6 +703,16 @@ sits on the player card's left edge, and the desk melts into the songs page */
 -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 120px),transparent 100%) !important;
 mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 120px),transparent 100%) !important}
 .desk-sec{padding-bottom:30px !important}
+/* v45: readable record type with equal name heights, no bubble over the heading,
+a grounded finale figure, cleaner overlaps */
+.track .label b{font-size:12px !important}
+.track .label span{font-size:8px !important}
+.track .tname{font-size:15px !important;line-height:1.3 !important;height:2.7em !important;overflow:visible !important;white-space:normal !important;margin-top:8px !important}
+.track .tmeta{font-size:10px !important}
+.char-bub,.char-bub.on{display:none !important}
+#finale .char-end:after{content:"";position:absolute;left:50%;bottom:-4px;width:72%;height:22px;transform:translateX(-50%);
+border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 0%,rgba(8,2,4,.28) 55%,rgba(8,2,4,0) 78%);z-index:-1}
+.char:not(.top-mode){top:27% !important}
 </style>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
@@ -842,7 +852,7 @@ mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 120px
 <p class="sm">and I will keep saying it</p>
 <div class="char-end" id="charEnd" role="button" aria-label="tap me"><img id="charEndImg" alt="" decoding="async"><span class="sign" id="charSign">I love you</span></div>
 <button class="love love-too" id="bigLove" style="opacity:1;transform:none;margin-top:26px"><span class="ht">&#9829;</span> love you too</button>
-<p class="love-reply" id="loveReply">always, me.</p>
+<p class="love-reply" id="loveReply">you have me, always.</p>
 </section>
 <footer>made by hand &middot; for you only</footer>
 <div class="photo-view" id="photoView" aria-hidden="true">
@@ -1251,8 +1261,8 @@ var c=card.getBoundingClientRect(), d=disc.getBoundingClientRect(), s=sec.getBou
 if(!c.height||!d.width) return;
 var w=104, h=Math.round(w*420/405);
 /* the head sits on the card's own left edge, its bottom tucked behind that edge */
-charEl.style.setProperty('--tx',Math.round(c.left-s.left)+'px');
-charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+16)+'px');
+charEl.style.setProperty('--tx',Math.round(c.left-s.left-4)+'px');
+charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+7)+'px');
 }
 addEventListener('resize',function(){ if(charEl&&charEl.classList.contains('top-mode')) placeTop(); },{passive:true});
 function topIn(){
