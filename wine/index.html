@@ -638,6 +638,12 @@ mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 100%) !important}
 transform:perspective(820px) rotateX(6deg) rotate(var(--r,-2deg))}
 /* the letter must never read blank */
 .letter-sec.open .paper .txt,.letter-stage.open .paper .txt{opacity:1 !important}
+/* v38: lighter on a weak phone; separators never clipped by a section edge */
+.char{will-change:transform;backface-visibility:hidden}
+.char img{filter:none !important}
+#finale .char-end img{filter:none !important}
+#photos{overflow:visible !important}
+.hf-p{will-change:transform,opacity}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -1109,8 +1115,10 @@ document.addEventListener('pointerdown',function(){ try{ el.currentTime=0; el.pl
 function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
 function hideBub(){ if(bub) bub.classList.remove('on'); }
 /* stage 1: peeks in from the SIDE of the songs screen, head only, knocks */
+var peekOn=false;
 function sideIn(){
-if(!charEl) return;
+if(!charEl||peekOn) return;
+peekOn=true;
 charEl.classList.remove('off','knock','top-mode');
 placeChar();
 void charEl.offsetWidth;
@@ -1119,7 +1127,8 @@ setTimeout(function(){ if(charEl){ charEl.classList.add('knock'); knockSound(); 
 setTimeout(function(){ if(charEl) charEl.classList.remove('knock'); },1950);
 }
 function sideOut(){
-if(!charEl) return;
+if(!charEl||!peekOn) return;
+peekOn=false;
 charEl.classList.remove('on','knock');
 hideBub();
 charEl.classList.add('off');
@@ -1161,12 +1170,22 @@ charEl.classList.add('off');
 var cei=document.getElementById('charEndImg');
 if(cei){ cei.src='../assets/char.webp'; }
 if(charEl){
-var songsSecEl=document.getElementById('songSec');
-if('IntersectionObserver' in window && songsSecEl){
-new IntersectionObserver(function(es){ es.forEach(function(e){
-if(e.isIntersecting){ var rr=songsSecEl.getBoundingClientRect(); if(rr.top < 30 && !isPlaying) sideIn(); } else { sideOut(); }
-}); },{threshold:.55}).observe(songsSecEl);
-} else { sideIn(); }
+/* the peek is driven by ONE rAF-throttled sync with a wide hysteresis band:
+show when the songs section is well inside the screen, hide only once it is
+clearly gone. Never both, never on a threshold crossing. */
+function syncPeek(){
+var sc=document.getElementById('songSec');
+if(!sc||!charEl) return;
+var r=sc.getBoundingClientRect(), ih=window.innerHeight;
+var fin=document.getElementById('finale');
+var fr=fin?fin.getBoundingClientRect():null;
+var finaleNear=fr?(fr.top < ih*0.62 && fr.bottom > ih*0.22):false;
+if(isPlaying||finaleNear){ sideOut(); return; }
+if(peekOn){ if(r.top > ih*0.84 || r.bottom < 24) sideOut(); }
+else { if(r.top < ih*0.66 && r.bottom > 80) sideIn(); }
+}
+window.__syncPeek=syncPeek;
+if(!('IntersectionObserver' in window)) sideIn();
 charEl.addEventListener('click',function(e){
 e.stopPropagation();
 showBub('شغلي الأغاني'); knockSound(); playVoice(voiceSongs);
@@ -1190,15 +1209,20 @@ setTimeout(function(){ if(charSign) charSign.classList.add('on'); },1000);
 }else{
 charEnd.classList.remove('in');
 if(charSign) charSign.classList.remove('on');
-var rs=document.getElementById('songSec').getBoundingClientRect();
-if(rs.top < window.innerHeight*0.72 && rs.bottom > 40 && !isPlaying){ sideIn(); }
 }
 }
-window.addEventListener('scroll',function(){ window.requestAnimationFrame(syncChars); },{passive:true});
+var rafPending=false;
+function onScroll(){
+if(rafPending) return; rafPending=true;
+window.requestAnimationFrame(function(){ rafPending=false; syncChars(); if(window.__syncPeek) window.__syncPeek(); });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll,{passive:true});
+window.addEventListener('orientationchange',onScroll,{passive:true});
 if('IntersectionObserver' in window){
 new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
 }
-syncChars();
+syncChars(); if(window.__syncPeek) window.__syncPeek();
 charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); knockSound(); playVoice(voiceLove); });
 }
 au.addEventListener('play',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); if(window.__skipTop){ window.__skipTop=false; sideIn(); return; } sideOut(); topIn(); });
@@ -1227,12 +1251,13 @@ sp.style.setProperty('--rise',(150+Math.random()*90).toFixed(0)+'px');
 sp.style.animationDuration=(4.6+Math.random()*3.4).toFixed(2)+'s';
 sp.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';
 sp.style.color=(i%3===0)?'#F1DDE0':(i%3===1?'#D28B96':'#A64C61');
+while(field.children.length>20){ field.removeChild(field.firstChild); }
 field.appendChild(sp);
 sp.addEventListener('animationend',function(){ if(this.parentNode) this.parentNode.removeChild(this); });
 }
 }
-if(ce) ce.addEventListener('click',function(){ burst(34); });
-if(bl) bl.addEventListener('click',function(){ burst(34); if(ce) ce.click(); });
+if(ce) ce.addEventListener('click',function(){ burst(18); });
+if(bl) bl.addEventListener('click',function(){ burst(18); });
 })();
 </script>
 </body>
