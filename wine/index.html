@@ -1363,8 +1363,9 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
         });
       }catch(e){}
     }
-    function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
-    function hideBub(){ if(bub) bub.classList.remove('on'); }
+    var bubLocked=false;
+    function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); bubLocked=true; } }
+    function hideBub(){ if(bub && !bubLocked) bub.classList.remove('on'); }
     /* stage 1: peeks in from the SIDE of the songs screen, head only, knocks */
     var peekOn=false, topActive=false;
     function sideIn(){
@@ -1440,6 +1441,8 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
         var sc=document.getElementById('songSec');
         if(!sc||!charEl) return;
         var r=sc.getBoundingClientRect(), ih=window.innerHeight;
+        /* the bubble stays as long as the songs screen is on screen */
+        if((r.top > ih*0.84 || r.bottom < 24) && bubLocked){ bubLocked=false; if(bub) bub.classList.remove('on'); }
         var fin=document.getElementById('finale');
         var fr=fin?fin.getBoundingClientRect():null;
         var finaleNear=fr?(fr.top < ih*0.45 && fr.bottom > ih*0.35):false;
