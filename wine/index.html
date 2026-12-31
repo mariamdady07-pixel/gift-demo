@@ -709,7 +709,7 @@ a grounded finale figure, cleaner overlaps */
 .track .label span{font-size:8px !important}
 .track .tname{font-size:15px !important;line-height:1.3 !important;height:2.7em !important;overflow:visible !important;white-space:normal !important;margin-top:8px !important}
 .track .tmeta{font-size:10px !important}
-.char-bub,.char-bub.on{display:none !important}
+.char-bub{top:calc(100% - 4px) !important;bottom:auto !important;left:calc(100% - 30px) !important;right:auto !important;z-index:46 !important}
 #finale .char-end:after{content:"";position:absolute;left:50%;bottom:-4px;width:72%;height:22px;transform:translateX(-50%);
 border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 0%,rgba(8,2,4,.28) 55%,rgba(8,2,4,0) 78%);z-index:-1}
 .char:not(.top-mode){top:27% !important}
@@ -1313,7 +1313,7 @@ window.__syncPeek=syncPeek;
 if(!('IntersectionObserver' in window)) sideIn();
 charEl.addEventListener('click',function(e){
 e.stopPropagation();
-chime();
+showBub('شغلي الأغاني'); chime();
 setTimeout(function(){ if(!isPlaying && !topActive){ sideOut(); setTimeout(function(){ if(!isPlaying && !topActive) sideIn(); },700); } },1800);
 });
 var charEnd=document.getElementById('charEnd'), charSign=document.getElementById('charSign');
