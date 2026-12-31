@@ -10,7 +10,12 @@ const PASS_HASH = "ee80e5285102e6910bebeb52a310a9efd087e5c44818afa3e084ddd9ddab0
 
 const COOKIE = "gift_pass";
 const MAX_AGE = 60 * 60 * 24 * 30;
-const PUBLIC = [/^\/assets\/og-1200x630\.jpg$/, /^\/assets\/fonts\//, /^\/favicon\.ico$/, /^\/robots\.txt$/];
+/* only files that must stay reachable without the password: the link-preview
+   image and the fonts the lock screen itself needs */
+const PUBLIC = [/^\/assets\/og-1200x630\.jpg$/, /^\/assets\/fonts\//];
+
+const ROBOTS = "User-agent: *\nDisallow: /wine/\nDisallow: /preview/\nDisallow: /assets/\n";
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#421B29"/><path d="M32 48S14 37 14 26.5A9.5 9.5 0 0 1 32 21a9.5 9.5 0 0 1 18 5.5C50 37 32 48 32 48z" fill="#E4C48C"/></svg>`;
 
 async function sha256(s) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -30,11 +35,24 @@ function equal(a, b) {
   for (let i = 0; i < a.length; i++) out |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return out === 0;
 }
+const NOINDEX = { "x-robots-tag": "noindex, nofollow, noarchive, nosnippet" };
+const NO_STORE = {
+  "cache-control": "no-store, no-cache, must-revalidate, max-age=0",
+  "cdn-cache-control": "no-store",
+  "surrogate-control": "no-store",
+  vary: "Cookie",
+  ...NOINDEX,
+};
+function html(body) {
+  return new Response(body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", ...NO_STORE } });
+}
 
 const LOCK = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>For you, from Mariam</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
 <meta property="og:type" content="website">
@@ -100,14 +118,18 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  /* ---- unlocking ---- */
   if (request.method === "POST" && path === "/_unlock") {
-    const form = await request.formData();
-    const given = String(form.get("p") || "").trim();
-    const ok = equal(await sha256(PASS_SALT + given), PASS_HASH);
-    if (!ok) {
-      return new Response(null, { status: 303, headers: { Location: "/wine/?wrong=1" } });
+    let given = "";
+    try {
+      const form = await request.formData();
+      given = String(form.get("p") || "").trim();
+    } catch (e) {
+      given = "";
     }
-    const res = new Response(null, { status: 303, headers: { Location: "/wine/" } });
+    const ok = given.length > 0 && equal(await sha256(PASS_SALT + given), PASS_HASH);
+    if (!ok) return new Response(null, { status: 303, headers: { Location: "/wine/?wrong=1", ...NO_STORE } });
+    const res = new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } });
     res.headers.append(
       "Set-Cookie",
       `${COOKIE}=${encodeURIComponent(await token())}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${MAX_AGE}`
@@ -115,20 +137,41 @@ export async function onRequest(context) {
     return res;
   }
 
+  /* ---- small public files, served for real (never the fallback page) ---- */
+  if (path === "/robots.txt") {
+    return new Response(ROBOTS, {
+      status: 200,
+      headers: { "content-type": "text/plain; charset=utf-8", ...NO_STORE },
+    });
+  }
+  if (path === "/favicon.svg" || path === "/favicon.ico") {
+    return new Response(FAVICON, {
+      status: 200,
+      headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400", ...NOINDEX },
+    });
+  }
+
+  /* ---- anything else needs the cookie ---- */
   const pass = cookieOf(request, COOKIE);
-  if (pass && equal(pass, await token())) return next();
+  const authed = pass && equal(pass, await token());
+
+  if (authed) {
+    const res = await next();
+    const out = new Response(res.body, res);
+    out.headers.delete("access-control-allow-origin");
+    out.headers.set("cache-control", "private, no-store, no-cache, must-revalidate, max-age=0");
+    out.headers.set("vary", "Cookie");
+    for (const k in NOINDEX) out.headers.set(k, NOINDEX[k]);
+    return out;
+  }
 
   for (const re of PUBLIC) if (re.test(path)) return next();
 
   const wantsHtml = path === "/" || path.endsWith("/") || path.endsWith(".html");
-  if (wantsHtml) {
-    return new Response(LOCK, {
-      status: 200,
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
-    });
-  }
+  if (wantsHtml) return html(LOCK);
+
   return new Response("locked", {
     status: 401,
-    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "text/plain; charset=utf-8", ...NO_STORE },
   });
 }
