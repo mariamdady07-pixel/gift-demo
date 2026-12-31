@@ -9,6 +9,7 @@ const PASS_SALT = "gift-2026-mariam";
 const PASS_HASH = "ee80e5285102e6910bebeb52a310a9efd087e5c44818afa3e084ddd9ddab00d5"; /* sha256(salt + "1234") */
 
 const COOKIE = "gift_pass";
+const FRESH = "gift_fresh";
 /* only files that must stay reachable without the password: the link-preview
    image and the fonts the lock screen itself needs */
 const PUBLIC = [/^\/assets\/og-1200x630\.jpg$/, /^\/assets\/fonts\//];
@@ -144,6 +145,10 @@ export async function onRequest(context) {
       "Set-Cookie",
       `${COOKIE}=${encodeURIComponent(await token())}; Path=/; HttpOnly; Secure; SameSite=Lax`
     );
+    res.headers.append(
+      "Set-Cookie",
+      `${FRESH}=1; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=60`
+    );
     return res;
   }
 
@@ -178,11 +183,6 @@ export async function onRequest(context) {
      (a link from a chat app, a typed address, a bookmark) and on a page reload.
      Same-origin clicks between pages and asset requests are untouched. */
   const fromOutside = (() => {
-    /* the navigation that follows a successful unlock carries the form's address
-       as its referrer and often a revalidate header: that one must get through,
-       or unlocking would bounce straight back to the lock page */
-    const ref = (request.headers.get("referer") || "").toLowerCase();
-    if (ref.indexOf("/_unlock") > -1) return false;
     const site = (request.headers.get("sec-fetch-site") || "").toLowerCase();
     if (site === "none" || site === "cross-site") return true;
     if (!wantsHtml) return false;
@@ -190,26 +190,36 @@ export async function onRequest(context) {
     const pragma = (request.headers.get("pragma") || "").toLowerCase();
     return cc.includes("max-age=0") || cc.includes("no-cache") || pragma.includes("no-cache");
   })();
-  const authed = !fromOutside && pass && equal(pass, await token());
+  /* the ticket set by the unlock form: it lets exactly that one navigation through,
+     then it is cleared, so a reload afterwards asks again */
+  const fresh = cookieOf(request, FRESH) === "1";
+  const authed = pass && equal(pass, await token()) && (fresh || !fromOutside);
+  const clearFresh = (res) => {
+    if (fresh) {
+      try { res.headers.append("Set-Cookie", `${FRESH}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`); } catch (e) {}
+    }
+    return res;
+  };
 
   if (authed) {
     const res = await next();
     /* nothing at this path: send a reader to the gift rather than a blank 404 */
     if (res.status === 404 && wantsHtml) {
-      return new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } });
+      return clearFresh(new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } }));
     }
     const out = new Response(res.body, res);
     out.headers.delete("access-control-allow-origin");
     out.headers.set("cache-control", "private, no-store, no-cache, must-revalidate, max-age=0");
     out.headers.set("vary", "Cookie");
     for (const k in NOINDEX) out.headers.set(k, NOINDEX[k]);
-    return out;
+    return clearFresh(out);
   }
 
   for (const re of PUBLIC) if (re.test(path)) return next();
 
   if (wantsHtml) {
     const res = html(LOCK, preview);
+    if (fresh) clearFresh(res);
     if (fromOutside && pass) {
       try {
         res.headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
