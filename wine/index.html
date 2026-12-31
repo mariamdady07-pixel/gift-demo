@@ -602,7 +602,7 @@ background:radial-gradient(circle at 34% 28%,#8E3A4E,#5E2233 58%,#3A1420) !impor
 .pdisc .art b{font-family:'Great Vibes',cursive;font-weight:400;font-size:11px;line-height:1;color:#F1DDE0;text-align:center;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
 .pdisc .art i{font-style:normal;font-size:4.6px;letter-spacing:.18em;text-transform:uppercase;color:rgba(241,221,224,.8);margin-top:3px}
 /* v17: keep the player card inside the screen and both times visible */
-.pbar{width:calc(100vw - 24px) !important;max-width:calc(100vw - 24px) !important;box-sizing:border-box !important;
+.pbar{width:min(366px,calc(100vw - 24px)) !important;max-width:min(366px,calc(100vw - 24px)) !important;box-sizing:border-box !important;
 margin:8px auto 0 !important;left:auto !important;right:auto !important;transform:none !important;gap:12px !important;padding:12px !important}
 .pdisc{width:96px !important;height:96px !important}
 .ptimes{width:100% !important;box-sizing:border-box !important;padding-right:2px !important}
@@ -725,6 +725,7 @@ border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 
 .pdisc .art{width:56% !important;height:56% !important;margin:-28% 0 0 -28% !important;animation:spin 5.5s linear infinite reverse !important}
 .pdisc .art b{font-size:12.5px !important;line-height:1.02 !important;padding:0 3px !important}
 .arm:after{content:"";position:absolute;left:50%;top:100%;width:11px;height:13px;margin:-2px 0 0 -5.5px;border-radius:2px 2px 3px 3px;background:#F1DDE0;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+@media (min-width:700px){#finale .char-end{transform:translateY(26px) !important}}
 </style>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
