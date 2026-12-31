@@ -1542,12 +1542,15 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeHots);
   setTimeout(placeHots,600); setTimeout(placeHots,1600);
 
-  /* coming back to the tab after a while asks for the password again */
+  /* coming back to the tab asks for the password again, however brief the absence.
+     It never fires on a page that was simply opened and left visible, and the lock
+     page itself carries no script, so it cannot bounce to itself. */
   (function(){
-    var hiddenAt = 0;
+    var wasHidden = document.hidden, going = false;
     document.addEventListener('visibilitychange', function(){
-      if (document.hidden) { hiddenAt = Date.now(); return; }
-      if (hiddenAt && (Date.now() - hiddenAt) >= 30000) {
+      if (document.hidden) { wasHidden = true; return; }
+      if (wasHidden && !going) {
+        going = true;
         try { location.replace('/_lock'); } catch (e) { location.href = '/_lock'; }
       }
     });
