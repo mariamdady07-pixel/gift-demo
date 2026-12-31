@@ -1541,6 +1541,17 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
   addEventListener('orientationchange',function(){ setTimeout(placeHots,250); },{passive:true});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeHots);
   setTimeout(placeHots,600); setTimeout(placeHots,1600);
+
+  /* coming back to the tab after a while asks for the password again */
+  (function(){
+    var hiddenAt = 0;
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (hiddenAt && (Date.now() - hiddenAt) >= 30000) {
+        try { location.replace('/_lock'); } catch (e) { location.href = '/_lock'; }
+      }
+    });
+  })();
 })();
 </script>
 </body>
