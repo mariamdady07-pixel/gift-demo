@@ -669,6 +669,31 @@ overflow:visible !important;transform:none !important;transition:none !important
 /* v42: the words on the end page read at rest, above the figure */
 .finale .big{opacity:1 !important;transform:none !important}
 .finale.tapped .big{opacity:1 !important}
+/* v43: reference angle (head lies at 86deg, chin to the page edge, no flip), readable song type,
+no ghost scroll word, desk collage never sliced, and the love button answers back */
+.char img{transform:rotate(86deg) !important;transform-origin:50% 50% !important}
+.char:not(.top-mode) img{clip-path:none !important}
+.char.top-mode img{transform:none !important}
+.char{left:-30px !important;top:46% !important;transform:translateX(-118%) !important}
+.char.on{transform:none !important}
+.char.off{transform:translateX(-118%) !important}
+.char.knock{animation:knockPeek .46s ease 2 !important}
+@keyframes knockPeek{0%,100%{transform:translateX(0)}45%{transform:translateX(7px)}}
+.scroll-cue,.hero .scroll-cue,.hero.open .scroll-cue{display:none !important}
+.track .label b{font-size:11px !important;line-height:1.05 !important}
+.track .label span{font-size:7px !important;letter-spacing:.08em !important}
+.track .tname{font-size:13.5px !important}
+.track .tmeta{font-size:9.5px !important;letter-spacing:.16em !important}
+.sec .cap{font-size:12.5px !important}
+.pdisc .art b{font-size:11px !important}
+.pdisc .art i{font-size:8px !important;letter-spacing:.12em !important}
+.ptimes,.ptimes span{font-size:12px !important}
+.prow .pbtn{width:48px !important;height:48px !important}
+.desk-photo-wrap{height:auto !important;overflow:visible !important}
+.desk-photo{height:auto !important;object-fit:fill !important;object-position:50% 50% !important}
+.finale .love-reply{opacity:0;transform:translateY(8px);font-family:'Great Vibes',cursive;font-size:clamp(22px,6.4vw,28px);
+color:#F1DDE0;margin:20px 0 0;line-height:1.2;transition:opacity .6s ease,transform .7s cubic-bezier(.22,.9,.24,1);pointer-events:none}
+.finale.answered .love-reply{opacity:1;transform:none}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -800,6 +825,7 @@ overflow:visible !important;transform:none !important;transition:none !important
 <p class="sm">and I will keep saying it</p>
 <div class="char-end" id="charEnd" role="button" aria-label="tap me"><img id="charEndImg" alt="" decoding="async"><span class="sign" id="charSign">I love you</span></div>
 <button class="love love-too" id="bigLove" style="opacity:1;transform:none;margin-top:26px"><span class="ht">&#9829;</span> love you too</button>
+<p class="love-reply" id="loveReply">always, me.</p>
 </section>
 <footer>made by hand &middot; for you only</footer>
 <div class="photo-view" id="photoView" aria-hidden="true">
@@ -982,7 +1008,7 @@ field.appendChild(s); setTimeout(function(){s.remove()},4600);
 },i*70)})(i);
 }
 /* envelope image: default asset + client upload */
-document.getElementById('bigLove').addEventListener('click',function(){burst(14); pulseBig()});
+document.getElementById('bigLove').addEventListener('click',function(){burst(14); pulseBig(); var f=document.getElementById('finale'); if(f) f.classList.add('answered'); var v=document.getElementById('voiceLove'); if(v){ try{ v.currentTime=0; v.play().catch(function(){}); }catch(e){} }});
 function pulseBig(){ var b=document.querySelector('.finale .big'); if(!b)return; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
 /* songs: swipe carousel + real audio */
 var au=document.getElementById('au'), carousel=document.getElementById('carousel'),
