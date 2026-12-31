@@ -178,6 +178,11 @@ export async function onRequest(context) {
      (a link from a chat app, a typed address, a bookmark) and on a page reload.
      Same-origin clicks between pages and asset requests are untouched. */
   const fromOutside = (() => {
+    /* the navigation that follows a successful unlock carries the form's address
+       as its referrer and often a revalidate header: that one must get through,
+       or unlocking would bounce straight back to the lock page */
+    const ref = (request.headers.get("referer") || "").toLowerCase();
+    if (ref.indexOf("/_unlock") > -1) return false;
     const site = (request.headers.get("sec-fetch-site") || "").toLowerCase();
     if (site === "none" || site === "cross-site") return true;
     if (!wantsHtml) return false;
