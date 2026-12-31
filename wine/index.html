@@ -629,6 +629,16 @@ filter:none !important}
 .letter-sec.closed::after{content:"tap the seal to open";position:absolute;left:0;right:0;bottom:44px;z-index:6;
 font-family:'EB Garamond',Georgia,serif;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;
 color:rgba(241,221,224,.62);text-align:center;pointer-events:none}
+/* v34: the wood fills the desk section and the prints sit on it */
+.desk-photo-wrap{height:clamp(430px,124vw,660px) !important;overflow:hidden}
+.desk-photo{width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 34% !important;
+-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 100%) !important;
+mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 100%) !important}
+.desk-sec{padding-bottom:0 !important}
+.desk-stage .pin-card{box-shadow:0 18px 26px -10px rgba(12,3,6,.68),0 4px 8px rgba(12,3,6,.42) !important;
+transform:perspective(820px) rotateX(6deg) rotate(var(--r,-2deg))}
+/* the letter must never read blank */
+.letter-sec.open .paper .txt,.letter-stage.open .paper .txt{opacity:1 !important}
 </style>
 <meta property="og:title" content="a letter for you">
 <meta property="og:description" content="a small gift, made by hand">
@@ -877,10 +887,19 @@ envWrap.addEventListener('pointerdown',function(){ if(!opened) hero.classList.ad
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.16});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var letterStage=document.getElementById('letterStage');
-function openLetter(){ if(!letterStage||letterStage.classList.contains('open'))return;
+function openLetter(){ if(!letterStage)return;
+var sec=document.getElementById('letterSec');
+if(sec){ sec.classList.remove('closed'); sec.classList.add('open'); }
+if(letterStage.classList.contains('open'))return;
 letterStage.classList.add('open'); if(navigator.vibrate)navigator.vibrate(8); }
 if(letterStage){
 letterStage.addEventListener('click',openLetter);
+if('IntersectionObserver' in window){
+var lsec=document.getElementById('letterSec');
+if(lsec){
+new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) setTimeout(openLetter,260); }); },{threshold:.42}).observe(lsec);
+}
+}
 }
 var pv=document.getElementById('photoView'), pvImg=document.getElementById('photoViewImg'), pvCap=document.getElementById('photoViewCap');
 function closePv(){ if(pv) pv.classList.remove('open'); document.querySelectorAll('.desk-stage .pin-card.lift, .collage .pg.lift').forEach(function(o){o.classList.remove('lift')}); }
