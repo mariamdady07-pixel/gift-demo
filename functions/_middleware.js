@@ -56,14 +56,14 @@ const LOCK = `<!doctype html>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://gift-demo.pages.dev/assets/og-1200x630.jpg">
+<meta property="og:image" content="https://alittlelove.pages.dev/assets/og-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="For you, from Mariam">
-<meta property="og:url" content="https://gift-demo.pages.dev/wine/">
+<meta property="og:url" content="https://alittlelove.pages.dev/wine/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gift-demo.pages.dev/assets/og-1200x630.jpg">
+<meta name="twitter:image" content="https://alittlelove.pages.dev/assets/og-1200x630.jpg">
 <meta name="twitter:title" content="For you, from Mariam">
 <meta name="twitter:description" content="a small gift, made by hand">
 <style>
@@ -154,9 +154,14 @@ export async function onRequest(context) {
   /* ---- anything else needs the cookie ---- */
   const pass = cookieOf(request, COOKIE);
   const authed = pass && equal(pass, await token());
+  const wantsHtml = path === "/" || path.endsWith("/") || path.endsWith(".html");
 
   if (authed) {
     const res = await next();
+    /* nothing at this path: send a reader to the gift rather than a blank 404 */
+    if (res.status === 404 && wantsHtml) {
+      return new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } });
+    }
     const out = new Response(res.body, res);
     out.headers.delete("access-control-allow-origin");
     out.headers.set("cache-control", "private, no-store, no-cache, must-revalidate, max-age=0");
@@ -167,7 +172,6 @@ export async function onRequest(context) {
 
   for (const re of PUBLIC) if (re.test(path)) return next();
 
-  const wantsHtml = path === "/" || path.endsWith("/") || path.endsWith(".html");
   if (wantsHtml) return html(LOCK);
 
   return new Response("locked", {
