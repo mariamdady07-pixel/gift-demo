@@ -572,7 +572,7 @@ transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease
 .char img{clip-path:none !important;transform:none !important;-webkit-mask-image:none !important;mask-image:none !important;
 filter:drop-shadow(0 6px 12px rgba(12,3,6,.5)) !important}
 .char.top-mode{position:absolute !important;left:calc(50% - 66px) !important;right:auto !important;top:0 !important;width:132px !important;z-index:35 !important}
-.char.top-mode img{clip-path:none !important;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
+.char.top-mode img{clip-path:inset(0 0 27% 0) !important;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
 /* v16: finale order and legibility */
 .finale{min-height:auto !important;padding:64px 34px 40px !important;justify-content:flex-start !important}
 .finale .char-end{margin:0 auto 26px !important}
@@ -592,7 +592,7 @@ margin:8px auto 0 !important;left:auto !important;right:auto !important;transfor
 .pdisc{width:96px !important;height:96px !important}
 .ptimes{width:100% !important;box-sizing:border-box !important;padding-right:2px !important}
 .pdisc .art b{font-size:9.5px !important}
-.char.top-mode{top:-16px !important;left:calc(50% - 193px) !important}
+.char.top-mode{top:var(--ty,0) !important;left:var(--tx,2px) !important;width:104px !important}
 /* v20: the songs heading clears the character's chin */
 #songSec h2{margin-top:62px !important}
 /* v22: a generous slow stream of hearts on the end page */
@@ -1127,9 +1127,21 @@ charEl.classList.add('off');
 }
 /* stage 2: a song is playing, so the same character rises from the top edge */
 var playToken=0;
+function placeTop(){
+if(!charEl) return;
+var card=document.querySelector('.pbar'), disc=document.querySelector('.pdisc'), sec=document.getElementById('songSec');
+if(!card||!disc||!sec) return;
+var c=card.getBoundingClientRect(), d=disc.getBoundingClientRect(), s=sec.getBoundingClientRect();
+if(!c.height||!d.width) return;
+var w=104, h=Math.round(w*465/485*0.73);
+charEl.style.setProperty('--tx',Math.round(d.left-s.left+d.width/2-w/2)+'px');
+charEl.style.setProperty('--ty',Math.round(c.top-s.top-h+2)+'px');
+}
+addEventListener('resize',function(){ if(charEl&&charEl.classList.contains('top-mode')) placeTop(); },{passive:true});
 function topIn(){
 playToken++;
 if(!charEl) return;
+placeTop();
 /* hard reset so every song produces exactly the same entrance as the first one */
 charEl.style.animation='none';
 charEl.classList.remove('on','off','knock','top-mode');
