@@ -958,8 +958,6 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
       </div>
       <audio id="au" preload="metadata"></audio>
       <audio id="voiceLove" src="../assets/voice-love-you-v2.mp3" preload="auto"></audio>
-      <audio id="voiceSongs" src="../assets/voice-play-songs.mp3" preload="auto"></audio>
-      <audio id="loveVoice" src="../assets/love-you.mp3" preload="auto"></audio>
       <p class="line">these always remind me of you</p>
     </section>
 
@@ -1356,23 +1354,7 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
     }
     
     /* voice lines: real recordings in assets/ (swap the files to change the voice) */
-    var voiceLove=document.getElementById('voiceLove'), voiceSongs=document.getElementById('voiceSongs');
-    function playVoice(el){
-      if(!el) return;
-      try{
-        el.muted=false; el.volume=1;
-        if(el.readyState===0){ try{ el.load(); }catch(e){} }
-        if(el.readyState>0){ try{ el.currentTime=0; }catch(e){} }
-        el.addEventListener('ended',function(){ if(!isPlaying){ sideIn(); } },{once:true});
-        var pr=el.play();
-        if(pr&&pr.catch) pr.catch(function(){
-          setTimeout(function(){ try{ el.play().catch(function(){}); }catch(e){} },120);
-          try{
-            document.addEventListener('pointerdown',function(){ try{ el.currentTime=0; el.play().catch(function(){}); }catch(e){} },{once:true,passive:true});
-          }catch(e){}
-        });
-      }catch(e){}
-    }
+    var voiceLove=document.getElementById('voiceLove');
     function showBub(t){ if(bub){ bub.textContent=t; bub.classList.add('on'); } }
     function hideBub(){ if(bub) bub.classList.remove('on'); }
     /* stage 1: peeks in from the SIDE of the songs screen, head only, knocks */
@@ -1498,7 +1480,7 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
           new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
         }
         syncChars(); if(window.__syncPeek) window.__syncPeek();
-        charEnd.addEventListener('click',function(){ if(charSign){ charSign.classList.add('on'); charSign.style.transition='none'; charSign.style.opacity='1'; charSign.style.transform='translate(-50%,-8px) scale(1)'; } var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); var rep=document.getElementById('loveReply'); if(rep){ rep.style.transition='none'; rep.style.opacity='1'; rep.style.transform='none'; } var bigw=document.querySelector('.finale .big'); if(bigw){ bigw.style.transition='none'; bigw.style.opacity='1'; bigw.style.transform='none'; } var lv=document.getElementById('loveVoice'); if(lv){ try{ lv.currentTime=0; lv.volume=1; lv.play().catch(function(){}); }catch(e){} } });
+        charEnd.addEventListener('click',function(){ if(charSign){ charSign.classList.add('on'); charSign.style.transition='none'; charSign.style.opacity='1'; charSign.style.transform='translate(-50%,-8px) scale(1)'; } var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); var rep=document.getElementById('loveReply'); if(rep){ rep.style.transition='none'; rep.style.opacity='1'; rep.style.transform='none'; } var bigw=document.querySelector('.finale .big'); if(bigw){ bigw.style.transition='none'; bigw.style.opacity='1'; bigw.style.transform='none'; } var lv=document.getElementById('voiceLove'); if(lv){ try{ if(!lv.paused){ lv.pause(); lv.currentTime=0; } else { lv.muted=false; lv.volume=1; lv.currentTime=0; lv.play().catch(function(){}); } }catch(e){} } });
       }
 
       au.addEventListener('play',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); if(window.__skipTop){ window.__skipTop=false; sideIn(); return; } sideOut(); topIn(); });
