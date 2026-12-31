@@ -9,7 +9,6 @@ const PASS_SALT = "gift-2026-mariam";
 const PASS_HASH = "ee80e5285102e6910bebeb52a310a9efd087e5c44818afa3e084ddd9ddab00d5"; /* sha256(salt + "1234") */
 
 const COOKIE = "gift_pass";
-const MAX_AGE = 60 * 60 * 24 * 30;
 /* only files that must stay reachable without the password: the link-preview
    image and the fonts the lock screen itself needs */
 const PUBLIC = [/^\/assets\/og-1200x630\.jpg$/, /^\/assets\/fonts\//];
@@ -143,7 +142,7 @@ export async function onRequest(context) {
     const res = new Response(null, { status: 303, headers: { Location: "/wine/", ...NO_STORE } });
     res.headers.append(
       "Set-Cookie",
-      `${COOKIE}=${encodeURIComponent(await token())}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${MAX_AGE}`
+      `${COOKIE}=${encodeURIComponent(await token())}; Path=/; HttpOnly; Secure; SameSite=Lax`
     );
     return res;
   }
