@@ -513,7 +513,7 @@ font-family:'EB Garamond',serif !important;white-space:normal !important;text-al
 .prow .pstep{width:32px !important;height:32px !important;font-size:22px !important}
 /* v9: character — half face from the LEFT edge; head+neck+shoulder from the TOP when a song plays */
 .char{left:-30px !important;right:auto !important;top:63% !important;width:118px !important;transform:translateX(-140%);opacity:0}
-.char.on{transform:none !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
+.char.on{transform:none !important;opacity:1 !important;animation:sideInL 1.7s cubic-bezier(.22,.9,.24,1) !important}
 @keyframes sideInL{0%{transform:translateX(-140%)}62%{transform:translateX(6%)}100%{transform:translateX(0)}}
 .char.off{transform:translateX(-140%) !important;opacity:0 !important}
 .char img{clip-path:inset(0 0 64% 0) !important;transform:rotate(6deg) !important;transform-origin:0 55% !important}
@@ -535,7 +535,7 @@ and head + part of the body from the TOP edge on every song. */
 .char{left:-24px !important;right:auto !important;top:44% !important;width:116px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-6deg);opacity:0;
 transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
-.char.on{transform:rotate(-15deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
+.char.on{transform:rotate(-15deg) !important;opacity:1 !important;animation:sideInL 1.7s cubic-bezier(.22,.9,.24,1) !important}
 .char.off{transform:translateX(-118%) rotate(-15deg) !important;opacity:0 !important}
 .char img{clip-path:none !important;transform:none !important;transform-origin:50% 50% !important;
 -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 34%,rgba(0,0,0,0) 60%);
@@ -569,7 +569,7 @@ pointer-events:none}
 /* v15: a separate head-and-shoulder asset (no torso, nothing to clip) */
 .char{left:var(--cx,-4px) !important;right:auto !important;top:var(--cy,29%) !important;width:126px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
-.char.on{transform:rotate(-16deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
+.char.on{transform:rotate(-16deg) !important;opacity:1 !important;animation:sideInL 1.7s cubic-bezier(.22,.9,.24,1) !important}
 .char.off{transform:translateX(-118%) rotate(-16deg) !important;opacity:0 !important}
 .char img{clip-path:none !important;transform:none !important;-webkit-mask-image:none !important;mask-image:none !important;
 filter:drop-shadow(0 6px 12px rgba(12,3,6,.5)) !important}
@@ -712,7 +712,7 @@ a grounded finale figure, cleaner overlaps */
 .char-bub{top:calc(100% - 4px) !important;bottom:auto !important;left:calc(100% - 30px) !important;right:auto !important;z-index:46 !important}
 #finale .char-end:after{content:"";position:absolute;left:50%;bottom:-4px;width:72%;height:22px;transform:translateX(-50%);
 border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 0%,rgba(8,2,4,.28) 55%,rgba(8,2,4,0) 78%);z-index:-1}
-.char:not(.top-mode){top:27% !important}
+.char:not(.top-mode){top:31% !important}
 #finale .char-end,#finale .char-end img{animation:none !important;transition:none !important;transform:none !important}
 #finale .char-end.in{transform:none !important}
 </style>
