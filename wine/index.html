@@ -578,11 +578,11 @@ filter:drop-shadow(0 6px 12px rgba(12,3,6,.5)) !important}
 /* playing: head and a bit of neck only, no shoulder, no torso */
 .char.top-mode img{clip-path:inset(0 0 30% 0) !important;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
 /* her reference: the head leans in sideways from the left edge, top of head past the edge, face reading into the page */
-.char:not(.top-mode) img{transform:rotate(-88deg) scaleX(-1) !important;transform-origin:50% 50% !important;clip-path:none !important;
+.char:not(.top-mode) img{transform:none !important;transform-origin:50% 50% !important;clip-path:none !important;
 -webkit-mask-image:none !important;mask-image:none !important;width:132px !important;height:auto !important;max-width:none !important}
-.char.on:not(.top-mode){transform:rotate(0deg) !important}
+.char.on:not(.top-mode){transform:rotate(-6deg) !important}
 .char.off:not(.top-mode){transform:translateX(-125%) !important}
-.char:not(.top-mode){left:var(--cx,26px) !important;top:var(--cy,30%) !important;width:132px !important}
+.char:not(.top-mode){left:var(--cx,4px) !important;top:var(--cy,30%) !important;width:126px !important}
 /* v16: finale order and legibility */
 .finale{min-height:auto !important;padding:64px 34px 40px !important;justify-content:flex-start !important}
 .finale .char-end{margin:0 auto 26px !important}
@@ -1084,9 +1084,9 @@ var sec=document.getElementById('songSec'), deck=document.querySelector('.track 
 if(!sec||!deck) return;
 var s=sec.getBoundingClientRect(), d=deck.getBoundingClientRect();
 if(!d.width) return;
-var w=132, h=Math.round(w*311/300);
-charEl.style.setProperty('--cx','26px');
-charEl.style.setProperty('--cy',Math.round(d.top-s.top-h*0.86-40)+'px');
+var w=126, h=Math.round(w*311/300);
+charEl.style.setProperty('--cx','4px');
+charEl.style.setProperty('--cy',Math.round(d.top-s.top-h-40)+'px');
 }
 placeChar();
 addEventListener('resize',function(){ placeChar(); },{passive:true});
