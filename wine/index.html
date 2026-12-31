@@ -1347,7 +1347,7 @@ if('IntersectionObserver' in window){
 new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
 }
 syncChars(); if(window.__syncPeek) window.__syncPeek();
-charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); chime(); });
+charEnd.addEventListener('click',function(){ if(charSign){ charSign.classList.add('on'); charSign.style.transition='none'; charSign.style.opacity='1'; charSign.style.transform='translate(-50%,-8px) scale(1)'; } var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); var rep=document.getElementById('loveReply'); if(rep){ rep.style.transition='none'; rep.style.opacity='1'; rep.style.transform='none'; } var bigw=document.querySelector('.finale .big'); if(bigw){ bigw.style.transition='none'; bigw.style.opacity='1'; bigw.style.transform='none'; } chime(); });
 }
 au.addEventListener('play',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); if(window.__skipTop){ window.__skipTop=false; sideIn(); return; } sideOut(); topIn(); });
 au.addEventListener('pause',function(){});
