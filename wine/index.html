@@ -1313,7 +1313,6 @@ window.__syncPeek=syncPeek;
 if(!('IntersectionObserver' in window)) sideIn();
 charEl.addEventListener('click',function(e){
 e.stopPropagation();
-showBub('شغلي الأغاني'); chime();
 setTimeout(function(){ if(!isPlaying && !topActive){ sideOut(); setTimeout(function(){ if(!isPlaying && !topActive) sideIn(); },700); } },1800);
 });
 var charEnd=document.getElementById('charEnd'), charSign=document.getElementById('charSign');
@@ -1348,7 +1347,7 @@ if('IntersectionObserver' in window){
 new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
 }
 syncChars(); if(window.__syncPeek) window.__syncPeek();
-charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); knockSound(); playVoice(voiceLove); });
+charEnd.addEventListener('click',function(){ if(charSign) charSign.classList.add('on'); var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); chime(); });
 }
 au.addEventListener('play',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); if(window.__skipTop){ window.__skipTop=false; sideIn(); return; } sideOut(); topIn(); });
 au.addEventListener('pause',function(){});
