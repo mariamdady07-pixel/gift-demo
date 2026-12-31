@@ -513,7 +513,7 @@ font-family:'EB Garamond',serif !important;white-space:normal !important;text-al
 .prow .pstep{width:32px !important;height:32px !important;font-size:22px !important}
 /* v9: character — half face from the LEFT edge; head+neck+shoulder from the TOP when a song plays */
 .char{left:-30px !important;right:auto !important;top:63% !important;width:118px !important;transform:translateX(-140%);opacity:0}
-.char.on{transform:none !important;opacity:1 !important;animation:sideInL 1.7s cubic-bezier(.22,.9,.24,1) !important}
+.char.on{transform:none !important;opacity:1 !important;animation:charFade 2.6s cubic-bezier(.25,.7,.3,1) cubic-bezier(.22,.9,.24,1) !important}
 @keyframes sideInL{0%{transform:translateX(-140%)}62%{transform:translateX(6%)}100%{transform:translateX(0)}}
 .char.off{transform:translateX(-140%) !important;opacity:0 !important}
 .char img{clip-path:inset(0 0 64% 0) !important;transform:rotate(6deg) !important;transform-origin:0 55% !important}
@@ -715,6 +715,7 @@ border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 
 .char:not(.top-mode){top:31% !important}
 #finale .char-end,#finale .char-end img{animation:none !important;transition:none !important;transform:none !important}
 #finale .char-end.in{transform:none !important}
+@keyframes charFade{0%{opacity:0;transform:translateX(-16%)}100%{opacity:1;transform:translateX(0)}}
 </style>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
