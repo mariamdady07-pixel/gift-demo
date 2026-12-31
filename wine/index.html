@@ -1056,7 +1056,7 @@ if(!sec||!deck) return;
 var s=sec.getBoundingClientRect(), d=deck.getBoundingClientRect();
 if(!d.width) return;
 var w=112, h=Math.round(w*233/300);
-charEl.style.setProperty('--cx',Math.round(d.left-s.left-d.width/2-w/2+30)+'px');
+charEl.style.setProperty('--cx','-16px');
 charEl.style.setProperty('--cy',Math.round(d.top-s.top-h-12)+'px');
 }
 placeChar();
