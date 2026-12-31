@@ -1163,7 +1163,16 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
     },i*70)})(i);
   }
   /* envelope image: default asset + client upload */
-  document.getElementById('bigLove').addEventListener('click',function(){burst(14); pulseBig(); var f=document.getElementById('finale'); if(f) f.classList.add('answered'); });
+  document.getElementById('bigLove').addEventListener('click',function(){burst(14); pulseBig(); var f=document.getElementById('finale'); if(f) f.classList.add('answered');
+    /* her own voice: only ever on this tap, and a second tap stops it */
+    var v=document.getElementById('voiceLove');
+    if(v){
+      try{
+        if(!v.paused){ v.pause(); v.currentTime=0; }
+        else { v.muted=false; v.volume=1; v.currentTime=0; v.play().catch(function(){}); }
+      }catch(e){}
+    }
+  });
   function pulseBig(){ var b=document.querySelector('.finale .big'); if(!b)return; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
 
   /* songs: swipe carousel + real audio */
