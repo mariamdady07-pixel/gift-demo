@@ -535,8 +535,8 @@ and head + part of the body from the TOP edge on every song. */
 .char{left:-24px !important;right:auto !important;top:44% !important;width:116px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-6deg);opacity:0;
 transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
-.char.on{transform:rotate(-6deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
-.char.off{transform:translateX(-118%) rotate(-6deg) !important;opacity:0 !important}
+.char.on{transform:rotate(-15deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
+.char.off{transform:translateX(-118%) rotate(-15deg) !important;opacity:0 !important}
 .char img{clip-path:none !important;transform:none !important;transform-origin:50% 50% !important;
 -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 34%,rgba(0,0,0,0) 60%);
 mask-image:linear-gradient(to bottom,#000 0%,#000 34%,rgba(0,0,0,0) 60%)}
@@ -567,7 +567,7 @@ linear-gradient(90deg,rgba(214,175,110,0),rgba(228,196,140,.9) 20%,rgba(228,196,
 filter:drop-shadow(0 3px 7px rgba(6,1,3,.75));
 pointer-events:none}
 /* v15: a separate head-and-shoulder asset (no torso, nothing to clip) */
-.char{left:var(--cx,-12px) !important;right:auto !important;top:var(--cy,29%) !important;width:118px !important;z-index:45 !important;
+.char{left:var(--cx,-4px) !important;right:auto !important;top:var(--cy,29%) !important;width:126px !important;z-index:45 !important;
 transform:translateX(-118%) rotate(-16deg);opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.22,.9,.24,1)}
 .char.on{transform:rotate(-16deg) !important;opacity:1 !important;animation:sideInL .95s cubic-bezier(.22,.9,.24,1) !important}
 .char.off{transform:translateX(-118%) rotate(-16deg) !important;opacity:0 !important}
@@ -1076,8 +1076,8 @@ var sec=document.getElementById('songSec'), deck=document.querySelector('.track 
 if(!sec||!deck) return;
 var s=sec.getBoundingClientRect(), d=deck.getBoundingClientRect();
 if(!d.width) return;
-var w=118, h=Math.round(w*311/300);
-charEl.style.setProperty('--cx','-12px');
+var w=126, h=Math.round(w*311/300);
+charEl.style.setProperty('--cx','-4px');
 charEl.style.setProperty('--cy',Math.round(d.top-s.top-h-46)+'px');
 }
 placeChar();
