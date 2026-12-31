@@ -719,6 +719,10 @@ border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 
 @keyframes charFade{0%{opacity:0;transform:translateX(-16%)}100%{opacity:1;transform:translateX(0)}}
 .finale .char-end .sign{display:block !important}
 .char.top-mode img{clip-path:inset(0 0 30% 0) !important;-webkit-mask-image:none !important;mask-image:none !important}
+.track.playing .label{animation:spin 3.6s linear infinite reverse}
+.track .label b{font-size:13px !important}
+.arm{height:62% !important;transform:rotate(33deg) !important}
+.arm:after{content:"";position:absolute;left:50%;top:100%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#F1DDE0;box-shadow:0 0 6px rgba(241,221,224,.5)}
 </style>
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
@@ -850,6 +854,7 @@ border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(8,2,4,.62) 
 <audio id="au" preload="metadata"></audio>
 <audio id="voiceLove" src="../assets/voice-love-you.mp3" preload="auto"></audio>
 <audio id="voiceSongs" src="../assets/voice-play-songs.mp3" preload="auto"></audio>
+<audio id="loveVoice" src="../assets/love-you.mp3" preload="auto"></audio>
 <p class="line">these always remind me of you</p>
 </section>
 <section class="finale" id="finale">
@@ -1354,7 +1359,7 @@ if('IntersectionObserver' in window){
 new IntersectionObserver(function(){ syncChars(); },{threshold:[0,.2,.4,.6,.8,1]}).observe(finSec);
 }
 syncChars(); if(window.__syncPeek) window.__syncPeek();
-charEnd.addEventListener('click',function(){ if(charSign){ charSign.classList.add('on'); charSign.style.transition='none'; charSign.style.opacity='1'; charSign.style.transform='translate(-50%,-8px) scale(1)'; } var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); var rep=document.getElementById('loveReply'); if(rep){ rep.style.transition='none'; rep.style.opacity='1'; rep.style.transform='none'; } var bigw=document.querySelector('.finale .big'); if(bigw){ bigw.style.transition='none'; bigw.style.opacity='1'; bigw.style.transform='none'; } chime(); });
+charEnd.addEventListener('click',function(){ if(charSign){ charSign.classList.add('on'); charSign.style.transition='none'; charSign.style.opacity='1'; charSign.style.transform='translate(-50%,-8px) scale(1)'; } var fin=document.getElementById('finale'); if(fin) fin.classList.add('tapped'); var rep=document.getElementById('loveReply'); if(rep){ rep.style.transition='none'; rep.style.opacity='1'; rep.style.transform='none'; } var bigw=document.querySelector('.finale .big'); if(bigw){ bigw.style.transition='none'; bigw.style.opacity='1'; bigw.style.transform='none'; } var lv=document.getElementById('loveVoice'); if(lv){ try{ lv.currentTime=0; lv.volume=1; lv.play().catch(function(){}); }catch(e){} } });
 }
 au.addEventListener('play',function(){ var sc=document.getElementById('songSec'); if(sc) sc.classList.add('has-play'); if(window.__skipTop){ window.__skipTop=false; sideIn(); return; } sideOut(); topIn(); });
 au.addEventListener('pause',function(){});
