@@ -154,6 +154,16 @@ export async function onRequest(context) {
       headers: { "content-type": "text/plain; charset=utf-8", ...NO_STORE },
     });
   }
+  /* the page sends the reader here when the tab comes back after a while: forget
+     the password so the lock page is what they see, and the back button cannot
+     bring the unlocked page back because it was replaced, not pushed */
+  if (path === "/_lock") {
+    const res = html(LOCK, preview);
+    try {
+      res.headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    } catch (e) {}
+    return res;
+  }
   if (path === "/favicon.svg" || path === "/favicon.ico") {
     return new Response(FAVICON, {
       status: 200,
