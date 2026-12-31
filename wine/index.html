@@ -108,6 +108,7 @@ main{position:relative;z-index:3}
 .hero.opened .cards .pol:nth-child(1){opacity:1;transform:translate(-30%,-48%) rotate(-11deg);transition-delay:.06s}
 .hero.opened .cards .pol:nth-child(2){opacity:1;transform:translate(-50%,-62%) rotate(1deg);transition-delay:.2s}
 .hero.opened .cards .pol:nth-child(3){opacity:1;transform:translate(-70%,-46%) rotate(10deg);transition-delay:.34s}
+.hero.opened .cards .pol{pointer-events:auto;cursor:pointer}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:170px;z-index:1;pointer-events:none;
   background:linear-gradient(to bottom,rgba(29,16,21,0) 0%,rgba(29,16,21,.55) 46%,var(--bg) 100%)}
 .env-hint{position:relative;z-index:2;margin:14px 0 30px;font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;
@@ -175,9 +176,9 @@ main{position:relative;z-index:3}
 .paper::before{content:"";position:absolute;inset:0;border-radius:1px;pointer-events:none;
   background-image:radial-gradient(var(--paper-dot) 1px,transparent 1px);background-size:4px 4px;opacity:.55;mix-blend-mode:multiply}
 .paper .fold{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper-line);opacity:1;transition:opacity .5s ease}
-.paper .txt{font-family:'EB Garamond',Georgia,serif;font-size:16.5px;line-height:1.78;font-style:italic;opacity:0;transform:translateY(10px);
+.paper .txt{font-family:'EB Garamond',Georgia,serif;font-size:16.5px;line-height:1.62;font-style:italic;opacity:0;transform:translateY(10px);
   transition:opacity 1s ease .25s,transform 1s ease .25s}
-.paper .txt p{margin:0 0 12px}
+.paper .txt p{margin:0 0 9px}
 .paper .sig{font-style:normal;font-family:'Great Vibes',cursive;font-size:25px;color:var(--sig);margin-top:4px}
 .wax{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;
   display:grid;place-items:center;cursor:pointer;z-index:3;
@@ -318,10 +319,10 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
 .desk-stage .pin-card figcaption{font-size:8px;bottom:4px}
 
 /* ===== letter: paper out of the envelope ===== */
-.letter-sec{padding:64px 0 258px;text-align:center}
-.letter-stage{position:relative;max-width:330px;margin:44px auto 0;padding:0 6px 0;perspective:1200px;cursor:pointer;
+.letter-sec{padding:24px 0 74px;text-align:center}
+.letter-stage{position:relative;max-width:330px;margin:16px auto 0;padding:0 6px 0;perspective:1200px;cursor:pointer;
   -webkit-tap-highlight-color:transparent}
-.paper{position:relative;z-index:1;background:var(--paper);color:var(--paper-ink);padding:78px 30px 46px;
+.paper{position:relative;z-index:1;background:var(--paper);color:var(--paper-ink);padding:62px 30px 34px;
   -webkit-mask-image:url("../assets/torn.png");mask-image:url("../assets/torn.png");
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:center;mask-position:center;
@@ -339,11 +340,11 @@ footer{padding:0 30px 40px;text-align:center;font-size:8.5px;letter-spacing:.3em
   background:linear-gradient(to top,rgba(96,64,42,.18),rgba(96,64,42,.03) 55%,transparent);
   opacity:.9;transition:opacity 1.2s ease}
 .letter-stage.open .paper::after{opacity:.45}
-.paper .fold{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper-line);opacity:.55;
+.paper .fold{display:none;position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper-line);opacity:.55;
   transition:opacity .8s ease}
-.paper .txt{font-family:'EB Garamond',Georgia,serif;font-size:16.5px;line-height:1.78;font-style:italic;
+.paper .txt{font-family:'EB Garamond',Georgia,serif;font-size:16.5px;line-height:1.62;font-style:italic;
   opacity:0;transform:none;transition:opacity .28s ease}
-.paper .txt p{margin:0 0 12px}
+.paper .txt p{margin:0 0 9px}
 .paper .sig{font-style:normal;font-family:'Great Vibes',cursive;font-size:25px;color:var(--sig);margin-top:4px}
 .letter-stage.open .paper .txt{opacity:1;transform:none}
 .letter-stage.open .paper .fold{opacity:0}
@@ -771,7 +772,7 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 /* v60: six real photos, laid out as one set of polaroids */
 #photos .collage{display:grid !important;grid-template-columns:1fr 1fr;gap:18px 12px !important;
   height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;
-  padding:6px 20px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important}
+  padding:6px 20px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important;align-items:start !important}
 #photos .collage .pg{position:relative !important;left:auto !important;top:auto !important;right:auto !important;bottom:auto !important;
   width:100% !important;margin:0 !important;padding:7px 7px 26px !important;transform:rotate(var(--r,0deg)) !important}
 #photos .collage .pg:nth-child(even){margin-top:16px !important}
@@ -797,7 +798,7 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 /* v62: a third photos page, same polaroid set, three prints */
 #photos2 .collage{display:grid !important;grid-template-columns:1fr 1fr;gap:18px 12px !important;
   height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;
-  padding:6px 20px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important}
+  padding:6px 20px 2px !important;margin:18px 0 0 !important;scroll-snap-type:none !important;align-items:start !important}
 #photos2 .collage .pg{position:relative !important;left:auto !important;top:auto !important;right:auto !important;bottom:auto !important;
   width:100% !important;margin:0 !important;padding:7px 7px 26px !important;transform:rotate(var(--r,0deg)) !important}
 #photos2 .collage .pg:nth-child(even){margin-top:16px !important}
@@ -823,13 +824,13 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
 <meta property="og:title" content="For you, from Mariam">
 <meta property="og:description" content="a small gift, made by hand">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://gift-demo.pages.dev/assets/og-1200x630.jpg">
+<meta property="og:image" content="https://alittlelove.pages.dev/assets/og-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="For you, from Mariam">
-<meta property="og:url" content="https://gift-demo.pages.dev/wine/">
-<meta name="twitter:image" content="https://gift-demo.pages.dev/assets/og-1200x630.jpg">
+<meta property="og:url" content="https://alittlelove.pages.dev/wine/">
+<meta name="twitter:image" content="https://alittlelove.pages.dev/assets/og-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="For you, from Mariam">
 <meta name="twitter:description" content="a small gift, made by hand">
@@ -863,9 +864,9 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
       <div class="scrim" id="scrim"></div>
       <div class="env-wrap" id="envWrap">
         <div class="cards">
-          <div class="pol"><img src="../assets/img/roses.webp" alt="" decoding="async"></div>
-          <div class="pol"><img src="../assets/img/hands.webp" alt="" decoding="async"></div>
-          <div class="pol"><img src="../assets/img/street.webp" alt="" decoding="async"></div>
+          <div class="pol"><img src="../assets/img/p1.webp" alt="" decoding="async"></div>
+          <div class="pol"><img src="../assets/img/p2.webp" alt="" decoding="async"></div>
+          <div class="pol"><img src="../assets/img/p3.webp" alt="" decoding="async"></div>
         </div>
         <p class="cards-hint">swipe the photos</p>
       </div>
@@ -874,30 +875,20 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
       <div class="scroll-cue">Scroll</div>
     </section>
 
-  <section class="sec trioSec reveal" id="trioSec">
-    <div class="pgrow">
-      <figure class="pg" style="--r:-3.2deg"><img class="ar916" src="../assets/img/p1.webp" alt="" decoding="async"></figure>
-      <figure class="pg" style="--r:2.4deg"><img class="ar43" src="../assets/img/p2.webp" alt="" decoding="async"></figure>
-      <figure class="pg" style="--r:-1.8deg"><img class="ar916" src="../assets/img/p3.webp" alt="" decoding="async"></figure>
-    </div>
-    <p class="spill-hint"><b>tap</b> &middot; a photo</p>
-  </section>
-
   <section class="sec letter-sec" id="letterSec">
     <h2>read this</h2>
     <p class="cap">a little note</p>
     <div class="letter-stage" id="letterStage">
       <span class="seal-wrap"><img src="../assets/img/seal-heart.webp" alt="" decoding="async"><i class="seal-sheen"></i></span>
       <div class="paper" id="paper">
-        <div class="fold"></div>
         <div class="txt">
-          <p>Happy New Year to my man! ❤️</p>
+          <p>Happy New Year to my man!</p>
           <p>I hope this year will be a beautiful one for us together, and especially for you. I hope you achieve so many things, accomplish everything you've been dreaming of, and become happier and more successful than ever.</p>
           <p>I hope we can turn a new page together with the beginning of this new year, leave all the bad memories behind, and forget everything that hurt us. I want us to start fresh, with more love, understanding, and happiness.</p>
           <p>I love you so much. I love every moment we spend together, and I can't explain how happy I feel just having you around, even when we're doing nothing but sitting together in silence. I love having you by my side.</p>
           <p>New year or old year, you're still my love, and I can't imagine giving you up. I genuinely care about us, about our relationship, and about making things work between us. I really want us to be together, and I hope we get to experience so many beautiful moments this year.</p>
-          <p>I love you so, so much. ❤️</p>
-          <p class="sig">Your girl,<br>Mariam ❤️</p>
+          <p>I love you so, so much.</p>
+          <p class="sig">Your girl,<br>Mariam</p>
         </div>
       </div>
     </div>
@@ -1117,12 +1108,14 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
   }
 
   var pv=document.getElementById('photoView'), pvImg=document.getElementById('photoViewImg'), pvCap=document.getElementById('photoViewCap');
-  function closePv(){ if(pv) pv.classList.remove('open'); document.querySelectorAll('.desk-stage .pin-card.lift, .collage .pg.lift, .pgrow .pg.lift').forEach(function(o){o.classList.remove('lift')}); }
+  function closePv(){ if(pv) pv.classList.remove('open'); document.querySelectorAll('.desk-stage .pin-card.lift, .collage .pg.lift, .pgrow .pg.lift, .cards .pol.lift').forEach(function(o){o.classList.remove('lift')}); }
   if(pv){ pv.addEventListener('click',closePv); }
-  document.querySelectorAll('.desk-stage .pin-card, .collage .pg, .pgrow .pg').forEach(function(c){
-    c.addEventListener('click',function(e){ e.stopPropagation();
+  document.querySelectorAll('.desk-stage .pin-card, .collage .pg, .pgrow .pg, .cards .pol').forEach(function(c){
+    c.addEventListener('click',function(e){
+      if(c.classList.contains('pol') && !hero.classList.contains('opened')) return; /* a tap before opening still opens the envelope */
+      e.stopPropagation();
       var on=c.classList.contains('lift');
-      document.querySelectorAll('.desk-stage .pin-card.lift, .collage .pg.lift, .pgrow .pg.lift').forEach(function(o){o.classList.remove('lift')});
+      document.querySelectorAll('.desk-stage .pin-card.lift, .collage .pg.lift, .pgrow .pg.lift, .cards .pol.lift').forEach(function(o){o.classList.remove('lift')});
       c.classList.remove('lift');
       if(!on){ c.classList.add('lift');
         if(pv && pvImg){ var im=c.querySelector('img'), cap=c.querySelector('figcaption');
@@ -1460,6 +1453,13 @@ footer{font-size:11px !important;opacity:.92 !important;color:#F1DDE0 !important
       charEl.addEventListener('click',function(e){
         e.stopPropagation();
         showBub('شغلي الأغاني');
+        /* tapping him starts the songs: this used to only show the bubble, so nothing played */
+        try{
+          if(!isPlaying){
+            if(!au.getAttribute('src') && tracks[cur]) au.src=tracks[cur].getAttribute('data-src');
+            au.play().catch(function(){});
+          }
+        }catch(err){}
         setTimeout(function(){ if(!isPlaying && !topActive){ sideOut(); setTimeout(function(){ if(!isPlaying && !topActive) sideIn(); },700); } },1800);
       });
 
